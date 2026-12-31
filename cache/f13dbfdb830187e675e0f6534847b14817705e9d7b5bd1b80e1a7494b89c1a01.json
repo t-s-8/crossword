@@ -1,0 +1,18 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: HARRY\nHeadline: Harry Potter series reaches 46.8m global viewers, Skydance says\nArticle: Image source, HBO Max/PA\n\nImage caption,\n\nDominic McLaughlin stars as the boy wizard in the the TV show's lead role\n\nByHelen Bushby\n\nCulture reporter\n\nPublished\n\n29 December 2026\n\nThe Harry Potter TV series has reached more than 46.8 million viewers since its Christmas Day release, HBO owners Skydance have said.\n\nThe figure breaks HBO's record for a series premiere by nearly 20m. Game of Thrones spin-off House of the Dragon held the previous record, attracting 28.8 million viewers in its first three days in 2022.\n\nDominic McLaughlin, Alastair Stout and Arabella Stanton star as Harry, Ron and Hermione in the new show based on Harry Potter and the Philosopher's Stone, the first of JK Rowling's seven hugely successful novels.\n\nThe show, which HBO says will run to seven series, was the UK's eighth most-watched programme on Christmas Day with 2.7m streams, making it the first stream-only show in the festive top 10, led by the King's Speech with 5.1m viewers.\n\nImage source, HBO\n\nImage caption,\n\nThe first two episodes of the new series debuted worldwide on Christmas Day\n\nStreaming service HBO Max recorded its highest number of new sign-ups in a 24-hour period when the show was released, Skydance said.\n\nProducers say the TV series is able to offer more detail into Rowling's wizarding world than the hit film franchise, which ran with eight films from 2001 to 2011.\n\nHBO Max called the worldwide response to the series \"unprecedented in audience size and subscriber acquisition\".\n\nIt confirmed it had used a combination of first-party data and Nielsen metrics, which measures audience sta\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "Dominic McLaughlin stars as the boy wizard in the TV show's lead role."
+}

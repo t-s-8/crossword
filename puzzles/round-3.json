@@ -2,126 +2,126 @@
   "puzzle_id": "round-3",
   "news_date": "2026-12-28",
   "grid": [
-    "######C##",
-    "######H##",
-    "####GRID#",
-    "D#P#O#P##",
-    "A#L#A####",
-    "TRAILER##",
-    "A#N###A##",
-    "###PORT##",
-    "######E##"
+    "T###ISS##",
+    "R####T###",
+    "U##S#O##I",
+    "METEOR##N",
+    "P##C#M##D",
+    "###O####I",
+    "###NVIDIA",
+    "###D####N",
+    "#HISTORY#"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 7,
-      "answer": "CHIP",
-      "clue": "Placeholder prompt #1 for daily edition.",
-      "topic": "other",
+      "col": 1,
+      "answer": "TRUMP",
+      "clue": "The former U.S. president who said he would not sign the AI chip export bill.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 1 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/1d",
+        "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+        "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "2A",
       "direction": "across",
-      "row": 3,
+      "row": 1,
       "col": 5,
-      "answer": "GRID",
-      "clue": "Placeholder prompt #2 for daily edition.",
+      "answer": "ISS",
+      "clue": "Spacecraft where astronauts performed a six\u2011hour repair walk to fix a pump.",
       "topic": "other",
       "source": {
-        "title": "Placeholder story 2 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/2a",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "GOAL",
-      "clue": "Placeholder prompt #3 for daily edition.",
-      "topic": "sports",
-      "source": {
-        "title": "Placeholder story 3 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/2d",
+        "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+        "url": "https://www.bbc.co.uk/news/videos/cmx22pryr93yo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 4,
-      "col": 1,
-      "answer": "DATA",
-      "clue": "Placeholder prompt #4 for daily edition.",
+      "row": 1,
+      "col": 6,
+      "answer": "STORM",
+      "clue": "A powerful nor'easter is forecast to hit the northeastern US and Canada late on Sunday.",
       "topic": "other",
       "source": {
-        "title": "Placeholder story 4 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/3d",
+        "title": "US northeast braces for another powerful winter storm",
+        "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "PLAN",
-      "clue": "Placeholder prompt #5 for daily edition.",
-      "topic": "current_affairs",
+      "row": 3,
+      "col": 4,
+      "answer": "SECONDS",
+      "clue": "The time difference between the winner and the runner was 11.",
+      "topic": "sports",
       "source": {
-        "title": "Placeholder story 5 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/4d",
+        "title": "The athlete who made history 11 seconds too late",
+        "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-28"
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "TRAILER",
-      "clue": "Placeholder prompt #6 for daily edition.",
-      "topic": "entertainment",
-      "source": {
-        "title": "Placeholder story 6 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/5a",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "6D",
+      "id": "5D",
       "direction": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "RATE",
-      "clue": "Placeholder prompt #7 for daily edition.",
-      "topic": "current_affairs",
+      "row": 3,
+      "col": 9,
+      "answer": "INDIAN",
+      "clue": "The nation whose courts have more than 50 million pending cases.",
+      "topic": "other",
       "source": {
-        "title": "Placeholder story 7 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/6d",
+        "title": "Indian courts have more than 50 million pending cases - can AI help?",
+        "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "METEOR",
+      "clue": "The bright streaks that appear when dust from 2003 EH1 enters Earth's atmosphere are called fireballs.",
+      "topic": "other",
+      "source": {
+        "title": "'Fireball' meteor shower to end the year and start 2027",
+        "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-28"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 8,
+      "row": 7,
       "col": 4,
-      "answer": "PORT",
-      "clue": "Placeholder prompt #8 for daily edition.",
-      "topic": "other",
+      "answer": "NVIDIA",
+      "clue": "The maker of the chips at the center of the Megaspeed scandal.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 8 (2026-12-28)",
-        "url": "https://example.com/stub/2026-12-28/7a",
+        "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+        "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "HISTORY",
+      "clue": "The term used for a notable achievement that becomes part of the record.",
+      "topic": "sports",
+      "source": {
+        "title": "The athlete who made history 11 seconds too late",
+        "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-28"
       }
     }
@@ -139,7 +139,7 @@
           "guess": ""
         },
         {
-          "word": "2D",
+          "word": "3D",
           "guess": ""
         }
       ],
@@ -158,11 +158,11 @@
           "guess": ""
         },
         {
-          "word": "2D",
+          "word": "3D",
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "4D",
           "guess": ""
         }
       ],
@@ -181,10 +181,6 @@
           "guess": ""
         },
         {
-          "word": "2D",
-          "guess": ""
-        },
-        {
           "word": "3D",
           "guess": ""
         },
@@ -193,7 +189,11 @@
           "guess": ""
         },
         {
-          "word": "5A",
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
           "guess": ""
         }
       ],

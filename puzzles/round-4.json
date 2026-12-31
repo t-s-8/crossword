@@ -2,28 +2,28 @@
   "puzzle_id": "round-4",
   "news_date": "2026-12-29",
   "grid": [
-    "##F######",
-    "##I###D#M",
-    "SOLAR#A#E",
-    "##M#ACTOR",
-    "####C#A#G",
-    "BUDGET##E",
-    "#####E##R",
-    "#####A###",
-    "#####M###"
+    "######P##",
+    "##X#HARRY",
+    "##B###A##",
+    "FLOODING#",
+    "I#X#E#A##",
+    "D###B#V##",
+    "ESTATE###",
+    "##V######",
+    "##S######"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 3,
-      "answer": "FILM",
-      "clue": "Placeholder prompt #1 for daily edition.",
-      "topic": "entertainment",
+      "col": 7,
+      "answer": "PRANAV",
+      "clue": "He became India's second Open World Rapid Champion after Viswanathan Anand.",
+      "topic": "sports",
       "source": {
-        "title": "Placeholder story 1 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/1d",
+        "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
+        "url": "https://www.espn.com/chess/story/_/id/50901757/pranav-venkatesh-india-fide-rapid-world-champion-2026",
         "published_date": "2026-12-29"
       }
     },
@@ -31,97 +31,97 @@
       "id": "2D",
       "direction": "down",
       "row": 2,
-      "col": 7,
-      "answer": "DATA",
-      "clue": "Placeholder prompt #2 for daily edition.",
+      "col": 3,
+      "answer": "XBOX",
+      "clue": "Microsoft's upcoming gaming console set to debut in 2027.",
       "topic": "other",
       "source": {
-        "title": "Placeholder story 2 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/2d",
+        "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+        "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-29"
       }
     },
     {
-      "id": "3D",
-      "direction": "down",
+      "id": "3A",
+      "direction": "across",
       "row": 2,
-      "col": 9,
-      "answer": "MERGER",
-      "clue": "Placeholder prompt #3 for daily edition.",
-      "topic": "current_affairs",
+      "col": 5,
+      "answer": "HARRY",
+      "clue": "Dominic McLaughlin stars as the boy wizard in the TV show's lead role.",
+      "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 3 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/3d",
+        "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+        "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-29"
       }
     },
     {
       "id": "4A",
       "direction": "across",
-      "row": 3,
+      "row": 4,
       "col": 1,
-      "answer": "SOLAR",
-      "clue": "Placeholder prompt #4 for daily edition.",
+      "answer": "FLOODING",
+      "clue": "The National Weather Service described a \u201crenewed onslaught\u201d of rain and water buildup in lower elevations of central and northern California.",
       "topic": "other",
       "source": {
-        "title": "Placeholder story 4 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/4a",
+        "title": "Flooding and power outages as storms hit US coasts",
+        "url": "https://www.bbc.co.uk/news/videos/c3kgg1ygyq09o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "FIDE",
+      "clue": "The organization that awarded Pranav Venkatesh the 2026 World Rapid title.",
+      "topic": "sports",
+      "source": {
+        "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
+        "url": "https://www.espn.com/chess/story/_/id/50901757/pranav-venkatesh-india-fide-rapid-world-champion-2026",
         "published_date": "2026-12-29"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 3,
+      "row": 4,
       "col": 5,
-      "answer": "RACE",
-      "clue": "Placeholder prompt #5 for daily edition.",
-      "topic": "sports",
+      "answer": "DEBT",
+      "clue": "Citizens Advice Guernsey reported more people asking for advice on overdue financial obligations.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 5 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/5d",
+        "title": "Cost of living increases debt concerns",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-29"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 4,
-      "col": 5,
-      "answer": "ACTOR",
-      "clue": "Placeholder prompt #6 for daily edition.",
+      "row": 7,
+      "col": 1,
+      "answer": "ESTATE",
+      "clue": "The 1,100\u2011acre Ashcombe property on the Wiltshire\u2011Dorset border was filmed spreading feed.",
       "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 6 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/6a",
+        "title": "Guy Ritchie estate investigated over bird flu rule",
+        "url": "https://www.bbc.co.uk/news/articles/c6lyyjnxj509o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-29"
       }
     },
     {
-      "id": "7A",
-      "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "BUDGET",
-      "clue": "Placeholder prompt #7 for daily edition.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Placeholder story 7 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/7a",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "8D",
+      "id": "7D",
       "direction": "down",
-      "row": 6,
-      "col": 6,
-      "answer": "TEAM",
-      "clue": "Placeholder prompt #8 for daily edition.",
-      "topic": "sports",
+      "row": 7,
+      "col": 3,
+      "answer": "TVS",
+      "clue": "The article highlights a 116\u2011inch television as one of the gadgets to look out for in 2027.",
+      "topic": "other",
       "source": {
-        "title": "Placeholder story 8 (2026-12-29)",
-        "url": "https://example.com/stub/2026-12-29/8d",
+        "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+        "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-29"
       }
     }
@@ -139,7 +139,7 @@
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "3A",
           "guess": ""
         }
       ],
@@ -158,7 +158,7 @@
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "3A",
           "guess": ""
         },
         {
@@ -181,7 +181,7 @@
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "3A",
           "guess": ""
         },
         {
@@ -189,11 +189,11 @@
           "guess": ""
         },
         {
-          "word": "5D",
+          "word": "4D",
           "guess": ""
         },
         {
-          "word": "6A",
+          "word": "5D",
           "guess": ""
         }
       ],

@@ -2,126 +2,126 @@
   "puzzle_id": "round-5",
   "news_date": "2026-12-30",
   "grid": [
-    "#####P#V#",
-    "#W###L#O#",
-    "#I###A#T#",
-    "#C#SINGER",
-    "#K#T####O",
-    "MEDAL###B",
-    "#T#G####O",
-    "###E#PORT",
-    "#########"
+    "#R#######",
+    "#O######C",
+    "GOOGLE##O",
+    "#T##E###A",
+    "##GREAVES",
+    "##U#####T",
+    "##CUBA###",
+    "##C######",
+    "MCILROY##"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 6,
-      "answer": "PLAN",
-      "clue": "Placeholder prompt #1 for daily edition.",
-      "topic": "current_affairs",
+      "col": 2,
+      "answer": "ROOT",
+      "clue": "England's former Test captain with a 43.57 average at number three.",
+      "topic": "sports",
       "source": {
-        "title": "Placeholder story 1 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/1d",
+        "title": "England to discuss moving Root and Brook up order",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/c9gkkmln345po?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 1,
-      "col": 8,
-      "answer": "VOTE",
-      "clue": "Placeholder prompt #2 for daily edition.",
+      "row": 2,
+      "col": 9,
+      "answer": "COAST",
+      "clue": "The storm pummelled the eastern shoreline of the United States.",
+      "topic": "other",
+      "source": {
+        "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+        "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "GOOGLE",
+      "clue": "The firm that revealed the Gemini AI code theft is a subsidiary of Alphabet.",
       "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 2 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/2d",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "WICKET",
-      "clue": "Placeholder prompt #3 for daily edition.",
-      "topic": "sports",
-      "source": {
-        "title": "Placeholder story 3 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/3d",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 4,
-      "col": 4,
-      "answer": "SINGER",
-      "clue": "Placeholder prompt #4 for daily edition.",
-      "topic": "entertainment",
-      "source": {
-        "title": "Placeholder story 4 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/4a",
+        "title": "Google says cutting-edge AI code stolen in Christmas hack",
+        "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 4,
-      "answer": "STAGE",
-      "clue": "Placeholder prompt #5 for daily edition.",
+      "row": 3,
+      "col": 5,
+      "answer": "LEE",
+      "clue": "Irish adoption rights campaigner who inspired the Oscar\u2011nominated film Philomena.",
       "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 5 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/4d",
+        "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+        "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "GREAVES",
+      "clue": "The 22\u2011year\u2011old who became the first woman to reach the last 16 at the World Championship.",
+      "topic": "sports",
+      "source": {
+        "title": "'Sky is the limit for Beau' - what next for trailblazer Greaves?",
+        "url": "https://www.bbc.co.uk/sport/darts/articles/cry44l41xyygo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "ROBOT",
-      "clue": "Placeholder prompt #6 for daily edition.",
-      "topic": "other",
+      "row": 5,
+      "col": 3,
+      "answer": "GUCCI",
+      "clue": "The luxury brand whose parent company apologized for remarks about high\u2011spending clients.",
+      "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 6 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/5d",
+        "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+        "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "MEDAL",
-      "clue": "Placeholder prompt #7 for daily edition.",
-      "topic": "sports",
+      "row": 7,
+      "col": 3,
+      "answer": "CUBA",
+      "clue": "The nation whose president said it would not kneel before the empire after a U.S. strike on its capital's shipyard.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 7 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/6a",
+        "title": "Cuba 'will not kneel before the empire', President D\u00edaz-Canel says",
+        "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 8,
-      "col": 6,
-      "answer": "PORT",
-      "clue": "Placeholder prompt #8 for daily edition.",
-      "topic": "other",
+      "row": 9,
+      "col": 1,
+      "answer": "MCILROY",
+      "clue": "He became the fourth player to retain the Masters in April 2026.",
+      "topic": "sports",
       "source": {
-        "title": "Placeholder story 8 (2026-12-30)",
-        "url": "https://example.com/stub/2026-12-30/7a",
+        "title": "McIlroy eyes Masters history in 2027 before home Ryder Cup",
+        "url": "https://www.bbc.co.uk/sport/golf/articles/c63ee1k998ezo?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-30"
       }
     }
@@ -139,7 +139,7 @@
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "3A",
           "guess": ""
         }
       ],
@@ -158,11 +158,11 @@
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "3A",
           "guess": ""
         },
         {
-          "word": "4A",
+          "word": "4D",
           "guess": ""
         }
       ],
@@ -181,15 +181,15 @@
           "guess": ""
         },
         {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "4A",
+          "word": "3A",
           "guess": ""
         },
         {
           "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
           "guess": ""
         },
         {

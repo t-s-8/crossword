@@ -1,0 +1,18 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: COAST\nHeadline: Six dead during US East Coast storm as West Coast braces for own disruption\nArticle: Figure caption,\n\nWatch: Powerful storms slam US from coast to coast\n\nByKwasi Gyamfi Asiedu\n\nPublished\n\n29 December 2026\n\nUpdated 30 December 2026\n\nAt least six people have died in recent incidents linked to a powerful storm that has pummelled the US East Coast with wind, rain and snow.\n\nThe fatalities have been reported by authorities in the states of Virginia, West Virginia and New York. Each incident took place on the roads, and some were blamed on falling trees.\n\nThe storm, known as a nor'easter, temporarily left as many as 600,000 customers without power.\n\nThe West Coast is now bracing for its own severe conditions. The National Weather Service (NWS) is warning of relentless rain and snow that are expected to impact the region for days - including during celebrations for the new year.\n\nPower cuts and road incidents on East Coast\n\nIn Virginia, one of the worst-hit states in the eastern US, Governor Abigail Spanberger declared a state of emergency over the snowfall, dangerous cold and prolonged power outages.\n\nNearly 100,000 customers in the state were still without power as of Wednesday morning, according to monitoring site PowerOutage.us.\n\nRockbridge County police earlier said two people had been killed on Monday when a tree fell on them as they attempted to clear other trees from the road.\n\nSome parts of the state recorded more than 2ft (61cm) of snow, leaving travellers stranded on dangerous roads.\n\nState police were quoted by local media as saying there were two fatal road accidents in Campbell County and Richmond between Sunday and Monday.\n\nSeveral major highways in\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": ""
+}

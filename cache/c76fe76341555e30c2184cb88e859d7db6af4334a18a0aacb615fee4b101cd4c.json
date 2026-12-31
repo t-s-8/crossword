@@ -1,0 +1,18 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: NVIDIA\nHeadline: Singapore becomes first country to charge Megaspeed in Nvidia chip scandal\nArticle: Image source, AFP via Getty Images\n\nImage caption,\n\nMegaspeed was a little-known firm based in Singapore\n\nByKatie Silver ,Â Asia Business Correspondent,Â Reporting fromSingaporeÂ andÂ Osmond Chia,Â Business reporter\n\nPublished\n\n28 December 2026\n\nSingapore has brought criminal charges against Megaspeed, the technology firm at the centre of Nvidia's unfolding scandal.\n\nMegaspeed was a little-known firm based in Singapore until October, when it emerged that Nvidia's chief executive Jensen Huang had an affair with a former Megaspeed executive, a suspected Chinese government spy.\n\nOn Monday, Megaspeed was handed two charges related to the movement of Nvidia chips under an anti-corruption law - making it the first country in the world to bring charges against the company.\n\nThe US is currently also investigating Megaspeed, suspecting it of violating US export controls by helping to ship Nvidia's chips to China.\n\nMegaspeed has been under investigation in Singapore since early 2025 over allegations that they had falsely declared purchases of computing servers and other related offences.\n\nMonday's charges relate to laws regarding the movement of criminal proceeds from Singapore's jurisdiction.\n\nMegaspeed and a firm called Aperia International allegedly conspired in 2024 to transfer computer servers that had been attained through criminal conduct, according to court documents.\n\nAperia, a technology company headquartered in Singapore, is accused by the US government of diverting chips to China.\n\nThe alleged conspiracy involves the illegal transfer of 576 servers containing Nvidia chips\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "The maker of the chips at the center of the Megaspeed scandal."
+}

@@ -2,28 +2,28 @@
   "puzzle_id": "round-2",
   "news_date": "2026-12-27",
   "grid": [
-    "#S######F",
-    "#T###V##I",
-    "#A#C#O##L",
-    "#G#O#TEAM",
-    "SENATE###",
-    "O##C#####",
-    "L##H#####",
-    "A########",
-    "ROBOT####"
+    "#TRIBE###",
+    "####H###P",
+    "BOLIVIA#L",
+    "E#####L#A",
+    "T#####B#Y",
+    "T##DELUXE",
+    "E#####M#R",
+    "R#PARIS##",
+    "#########"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
       "col": 2,
-      "answer": "STAGE",
-      "clue": "Placeholder prompt #1 for daily edition.",
-      "topic": "entertainment",
+      "answer": "TRIBE",
+      "clue": "The group that governs the Tulalip Native American Reservation.",
+      "topic": "sports",
       "source": {
-        "title": "Placeholder story 1 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/1d",
+        "title": "The basketball player who has a whole tribe watching him",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
@@ -31,13 +31,13 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 9,
-      "answer": "FILM",
-      "clue": "Placeholder prompt #2 for daily edition.",
-      "topic": "entertainment",
+      "col": 5,
+      "answer": "BHV",
+      "clue": "Paris department store that opened in 1856 and closed after 170 years.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 2 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/2d",
+        "title": "Historic Paris BHV department store closes after 170 years",
+        "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
@@ -45,13 +45,27 @@
       "id": "3D",
       "direction": "down",
       "row": 2,
-      "col": 6,
-      "answer": "VOTE",
-      "clue": "Placeholder prompt #3 for daily edition.",
-      "topic": "current_affairs",
+      "col": 9,
+      "answer": "PLAYER",
+      "clue": "He is currently competing in European basketball leagues.",
+      "topic": "sports",
       "source": {
-        "title": "Placeholder story 3 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/3d",
+        "title": "The basketball player who has a whole tribe watching him",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "BOLIVIA",
+      "clue": "South American nation where a heatwave linked to El Ni\u00f1o killed 13 people in Tarija.",
+      "topic": "other",
+      "source": {
+        "title": "El Ni\u00f1o-linked heatwave in Bolivia kills 13, president says",
+        "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
@@ -59,69 +73,55 @@
       "id": "4D",
       "direction": "down",
       "row": 3,
-      "col": 4,
-      "answer": "COACH",
-      "clue": "Placeholder prompt #4 for daily edition.",
-      "topic": "sports",
+      "col": 1,
+      "answer": "BETTER",
+      "clue": "The article says a small tweak can improve something.",
+      "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 4 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/4d",
+        "title": "Deluxe albums are keeping us hooked - for better or worse",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
-      "row": 4,
-      "col": 6,
-      "answer": "TEAM",
-      "clue": "Placeholder prompt #5 for daily edition.",
-      "topic": "sports",
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "ALBUMS",
+      "clue": "They are collections of songs that can be reissued as deluxe versions.",
+      "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 5 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/5a",
+        "title": "Deluxe albums are keeping us hooked - for better or worse",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "SENATE",
-      "clue": "Placeholder prompt #6 for daily edition.",
-      "topic": "current_affairs",
+      "row": 6,
+      "col": 4,
+      "answer": "DELUXE",
+      "clue": "A reissued album that includes extra tracks and can bring the album back to the top of the charts.",
+      "topic": "entertainment",
       "source": {
-        "title": "Placeholder story 6 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/6a",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 5,
-      "col": 1,
-      "answer": "SOLAR",
-      "clue": "Placeholder prompt #7 for daily edition.",
-      "topic": "other",
-      "source": {
-        "title": "Placeholder story 7 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/6d",
+        "title": "Deluxe albums are keeping us hooked - for better or worse",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 1,
-      "answer": "ROBOT",
-      "clue": "Placeholder prompt #8 for daily edition.",
-      "topic": "other",
+      "row": 8,
+      "col": 3,
+      "answer": "PARIS",
+      "clue": "The BHV Marais flagship store, which opened in 1856, is situated in the city that hosts the Eiffel Tower.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Placeholder story 8 (2026-12-27)",
-        "url": "https://example.com/stub/2026-12-27/7a",
+        "title": "Historic Paris BHV department store closes after 170 years",
+        "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
         "published_date": "2026-12-27"
       }
     }
@@ -131,7 +131,7 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
+          "word": "1A",
           "guess": ""
         },
         {
@@ -150,7 +150,7 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
+          "word": "1A",
           "guess": ""
         },
         {
@@ -162,7 +162,7 @@
           "guess": ""
         },
         {
-          "word": "4D",
+          "word": "4A",
           "guess": ""
         }
       ],
@@ -173,7 +173,7 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
+          "word": "1A",
           "guess": ""
         },
         {
@@ -185,15 +185,15 @@
           "guess": ""
         },
         {
+          "word": "4A",
+          "guess": ""
+        },
+        {
           "word": "4D",
           "guess": ""
         },
         {
-          "word": "5A",
-          "guess": ""
-        },
-        {
-          "word": "6A",
+          "word": "5D",
           "guess": ""
         }
       ],

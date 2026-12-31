@@ -1,0 +1,18 @@
+{
+  "request": {
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: GUCCI\nHeadline: Boss of Gucci owner apologises after saying they 'milk' big spenders like cows\nArticle: Figure caption,\n\nWatch: Gucci parent company boss says they milk customers 'like cows'\n\nByFaarea Masud\n\nBusiness reporter\n\nPublished\n\n30 December 2026\n\nThe boss of Gucci's owner has apologised after he said its high-spending clients are \"crazy\" and can be milked \"like cows\".\n\nFootage shared on social media this week shows Luca de Meo, the boss of Kering which also owns fashion houses Balenciaga and YSL, making the comments at an internal Gucci meeting on 4 December.\n\nIn a statement on Wednesday, de Meo said he was \"truly sorry\" for some of his words, adding: \"we were having a tough conversation, at a tough time for Gucci, yet that day I went too far\". He said the firm had \"often taken our most loyal clients for granted and given too little back\".\n\nKering shares fell by 4% earlier in the day, before recovering slightly.\n\nDe Meo wrote: \"Some of my words, in particular about our clients and about our teams, were wrong. I apologize. I am truly sorry for that\", adding: \"What I intended to say about our clients was a criticism of ourselves.\"\n\nA spokesperson for the firm's main shareholding Pinault family had said, before the apology, that it still has confidence in de Meo.\n\nThe footage, translated by the BBC from Italian, shows de Meo discussing \"VICs [Very Important Clients] ... crazy people who are able to spend 20, 30, 50, 100,000 euros per year\".\n\n\"I mean you must have some sort of pathology to do such a thing, but we like them a lot. They are the ones we know, the ones we go out with, to dinner, the Venice festival - they become almost friends.\n\n\"So it's always those same 20\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "The luxury brand whose parent company apologized for remarks about high‑spending clients."
+}
