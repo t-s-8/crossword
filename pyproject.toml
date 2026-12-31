@@ -1,0 +1,14 @@
+[project]
+name = "crossword-engine"
+version = "0.1.0"
+description = "Crossword engine spine"
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "feedparser",
+    "groq",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
