@@ -9,10 +9,10 @@ from typing import Any
 import check_puzzle
 import clues
 import grid
-import player_stub
 
 MAX_GRID_ATTEMPTS = 20
 WORDS_NEEDED = check_puzzle.WORDS
+GRID_MIN_LEN = 4
 GRID_MAX_LEN = check_puzzle.SIZE
 
 
@@ -57,6 +57,7 @@ def write_puzzle(
     puzzle_id: str | None = None,
     cache_dir: Path | str | None = None,
     model: str | None = None,
+    budget: clues.ClueCallBudget | None = None,
     max_attempts: int = MAX_GRID_ATTEMPTS,
 ) -> dict:
     """Select 8 candidates, build a valid 9x9 grid, write grounded clues, and check."""
@@ -66,7 +67,8 @@ def write_puzzle(
     eligible = [
         c
         for c in candidates
-        if 3 <= int(c["length"]) <= GRID_MAX_LEN
+        if GRID_MIN_LEN <= int(c["length"]) <= GRID_MAX_LEN
+        and int(c["paragraph_index"]) >= 0
         and str(c["article_url"]) in articles_by_url
         and str(c["published_date"]) == date
     ]
@@ -107,6 +109,7 @@ def write_puzzle(
                     llm=llm,
                     cache_dir=cache_dir,
                     model=model,
+                    budget=budget,
                 )
             except ValueError as exc:
                 last_error = str(exc)
@@ -143,12 +146,13 @@ def write_puzzle(
             "words": words,
             "plays": [],
         }
-        puzzle["plays"] = [
-            player_stub.play(puzzle, persona) for persona in player_stub.PERSONAS
+        non_play_errors = [
+            err for err in check_puzzle.check(puzzle) if err != "need one play per persona"
         ]
-        errors = check_puzzle.check(puzzle)
-        if errors:
-            raise ValueError(f"Generated puzzle for {date} failed checker: {errors}")
+        if non_play_errors:
+            raise ValueError(
+                f"Generated puzzle for {date} failed checker: {non_play_errors}"
+            )
         return puzzle
 
     raise RuntimeError(

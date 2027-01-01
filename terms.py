@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-MIN_LEN = 3
+MIN_LEN = 4
 MAX_LEN = 12
 
 STOPWORDS = frozenset(
@@ -72,8 +72,8 @@ STOPWORDS = frozenset(
     }
 )
 
-# Matches standalone words not glued to digits.
-_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]+(?:'s|'S)?(?![A-Za-z0-9])")
+# Standalone words not glued to digits, letters, or hyphens (rejects fragments of compounds).
+_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9\-])[A-Za-z]+(?:'s|'S)?(?![A-Za-z0-9\-])")
 
 
 def _split_paragraphs(body: str) -> list[str]:
@@ -120,6 +120,11 @@ def extract_candidates(day: list[dict]) -> list[dict]:
         headline_words = {tok.upper() for tok, _, _ in headline_tokens}
 
         paragraphs = _split_paragraphs(body)
+        standalone_body_words = {
+            tok.upper()
+            for para in paragraphs
+            for tok, _, _ in _iter_clean_tokens(para)
+        }
 
         # Track stats within this article in order of appearance.
         stats: dict[str, dict] = {}
@@ -170,6 +175,10 @@ def extract_candidates(day: list[dict]) -> list[dict]:
             if ans in seen:
                 continue
             st = stats[ans]
+            # The answer must appear standalone in the article body (not headline-only,
+            # and not solely as a fragment of a longer alphanumeric/hyphenated token).
+            if st["paragraph_index"] < 0 or ans not in standalone_body_words:
+                continue
             # Prefer capitalised tokens (proper nouns) and repeated/headline nouns.
             if not (st["in_headline"] or st["mid_cap_hits"] > 0 or st["freq"] >= 2):
                 continue

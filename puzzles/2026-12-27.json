@@ -1,0 +1,208 @@
+{
+  "puzzle_id": "2026-12-27",
+  "news_date": "2026-12-27",
+  "grid": [
+    "#B##PARIS",
+    "#O######T",
+    "ALBUMS##O",
+    "#I######R",
+    "#V#NATIVE",
+    "#I###R###",
+    "#AMERICAN",
+    "#####B###",
+    "DELUXE###"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "BOLIVIA",
+      "clue": "Country where an El Ni\u00f1o\u2011linked heatwave killed 13 people, according to its president.",
+      "topic": "other",
+      "source": {
+        "title": "El Ni\u00f1o-linked heatwave in Bolivia kills 13, president says",
+        "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "PARIS",
+      "clue": "City where the historic BHV Marais department store closed after 170 years.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Historic Paris BHV department store closes after 170 years",
+        "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "STORE",
+      "clue": "The historic Paris BHV department outlet closed after 170 years.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Historic Paris BHV department store closes after 170 years",
+        "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "ALBUMS",
+      "clue": "Deluxe releases that saw chart climbs in 2026, according to Spotify and the Official Charts Company.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Deluxe albums are keeping us hooked - for better or worse",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "NATIVE",
+      "clue": "Descriptor for the Tulalip people in the article.",
+      "topic": "sports",
+      "source": {
+        "title": "The basketball player who has a whole tribe watching him",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "TRIBE",
+      "clue": "It is the local political unit that governs the Tulalip reservation.",
+      "topic": "sports",
+      "source": {
+        "title": "The basketball player who has a whole tribe watching him",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "AMERICAN",
+      "clue": "He is a member of a tribe located in the United States.",
+      "topic": "sports",
+      "source": {
+        "title": "The basketball player who has a whole tribe watching him",
+        "url": "https://www.bbc.co.uk/sport/basketball/articles/cq8e0erdlez2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "DELUXE",
+      "clue": "Expanded re\u2011release that added 23 bonus tracks to the GTA 6 soundtrack.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Deluxe albums are keeping us hooked - for better or worse",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "PARIS"
+        },
+        {
+          "word": "3D",
+          "guess": "STORE"
+        },
+        {
+          "word": "5A",
+          "guess": "NATIVE"
+        },
+        {
+          "word": "6D",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "8A",
+          "guess": "DELUXE"
+        },
+        {
+          "word": "1D",
+          "guess": "BOLIVIA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "PARIS"
+        },
+        {
+          "word": "3D",
+          "guess": "STORE"
+        },
+        {
+          "word": "4A",
+          "guess": "ALBUMS"
+        },
+        {
+          "word": "1D",
+          "guess": "BOLIVIA"
+        },
+        {
+          "word": "8A",
+          "guess": "DELUXE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "PARIS"
+        },
+        {
+          "word": "3D",
+          "guess": "STORE"
+        },
+        {
+          "word": "1D",
+          "guess": "BOLIVIA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

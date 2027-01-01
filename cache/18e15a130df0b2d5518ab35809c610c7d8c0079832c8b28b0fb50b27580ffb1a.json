@@ -1,0 +1,23 @@
+{
+  "key": {
+    "answer": "INDIAN",
+    "article_url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+    "model": "openai/gpt-oss-120b"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: INDIAN\nHeadline: Indian courts have more than 50 million pending cases - can AI help?\nArticle: For millions of litigants in India, a lifetime of waiting for justice isn't that uncommon.\n\nThe country's overburdened courts have more than 50 million pending cases that could take human judges an estimated 300 years to work through at the current pace. Moreover, the delays have a massive cost - more than three out of every four prisoners are still awaiting trial so are languishing in jails despite not yet being convicted in court.\n\nThe crisis is a result of many factors - a crippling shortage of judges, endless case adjournments and glaring administrative inefficiencies.\n\nSubstituting judges may be hard, but could artificial intelligence be used to automate mountains of paperwork and bring more efficiency to India's courts? That's the challenge that a handful of government-funded and private start-ups have begun to explore.\n\nIn 2023, backed by the University of Oxford and the Massachusetts Institute of Technology (MIT), Utkarsh Saxena, a lawyer, and Arghya Bhattacharya, a data scientist, co-founded Adalat AI (Adalat means court in Hindi) to address case backlogs in Indian courts.\n\nThey built what they call an \"end-to-end justice tech stack\" automating transcription, digitising court records and streamlining one clerical pain point after another.\n\nWithin three years of its launch, one in four Indian courts have begun to use different versions of Adalat AI's solutions.\n\n\"In terms of scale, we are now in 12 states, covering almost 6,500 courtrooms, which is more than 25% of India's judiciary,\" Saxena told the BBC.\n\nFor Saxena, the problem was simple - lawyers spent more time\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "Citizen of the nation where Adalat AI was co‑founded."
+}

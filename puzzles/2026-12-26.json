@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "2026-12-26",
+  "news_date": "2026-12-26",
+  "grid": [
+    "MUSIC####",
+    "####E#S#B",
+    "####N#A#O",
+    "##NETFLIX",
+    "#M##R#E#I",
+    "VOICE#S#N",
+    "#N######G",
+    "GERMAN###",
+    "#Y#######"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MUSIC",
+      "clue": "What Jee Choong pursued full-time after leaving his call centre job.",
+      "topic": "entertainment",
+      "source": {
+        "title": "From call centre to composing music for Minecraft",
+        "url": "https://www.bbc.co.uk/news/articles/cwm2jjzd2yyjo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "CENTRE",
+      "clue": "He quit his position at a call ___ before becoming a composer.",
+      "topic": "entertainment",
+      "source": {
+        "title": "From call centre to composing music for Minecraft",
+        "url": "https://www.bbc.co.uk/news/articles/cwm2jjzd2yyjo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "SALES",
+      "clue": "Boxing Day discounts that saw footfall down 11% year on year.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Boxing Day sales footfall down 11% year on year",
+        "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "BOXING",
+      "clue": "The holiday after Christmas whose sales footfall fell 11% year on year in the UK.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Boxing Day sales footfall down 11% year on year",
+        "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "NETFLIX",
+      "clue": "Streaming giant that introduced AI contracts prompting a boycott by German dubbing actors at the start of 2024.",
+      "topic": "other",
+      "source": {
+        "title": "German voice actors who fear being dubbed out of existence by AI",
+        "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "MONEY",
+      "clue": "What you can make from unwanted festive gifts, according to the article.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
+        "url": "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "VOICE",
+      "clue": "German dubbing artists fear AI will replace their spoken performances for Netflix.",
+      "topic": "other",
+      "source": {
+        "title": "German voice actors who fear being dubbed out of existence by AI",
+        "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "GERMAN",
+      "clue": "Country whose dubbing artists halted work for Netflix over AI voice contracts.",
+      "topic": "other",
+      "source": {
+        "title": "German voice actors who fear being dubbed out of existence by AI",
+        "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MUSIC"
+        },
+        {
+          "word": "2D",
+          "guess": "CENTRE"
+        },
+        {
+          "word": "7A",
+          "guess": "VOICE"
+        },
+        {
+          "word": "6D",
+          "guess": "MONEY"
+        },
+        {
+          "word": "8A",
+          "guess": "GERMANY"
+        },
+        {
+          "word": "5A",
+          "guess": "NETFLIX"
+        },
+        {
+          "word": "3D",
+          "guess": "SALES"
+        },
+        {
+          "word": "4D",
+          "guess": "BOXING"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MUSIC"
+        },
+        {
+          "word": "2D",
+          "guess": "CENTRE"
+        },
+        {
+          "word": "7A",
+          "guess": "VOICE"
+        },
+        {
+          "word": "6D",
+          "guess": "MONEY"
+        },
+        {
+          "word": "8A",
+          "guess": "GERMANY"
+        },
+        {
+          "word": "5A",
+          "guess": "NETFLIX"
+        },
+        {
+          "word": "3D",
+          "guess": "SALES"
+        },
+        {
+          "word": "4D",
+          "guess": "BOXING"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MUSIC"
+        },
+        {
+          "word": "2D",
+          "guess": "CENTRE"
+        },
+        {
+          "word": "7A",
+          "guess": "VOICE"
+        },
+        {
+          "word": "6D",
+          "guess": "MONEY"
+        },
+        {
+          "word": "8A",
+          "guess": "GERMAN"
+        },
+        {
+          "word": "3D",
+          "guess": "SALES"
+        },
+        {
+          "word": "4D",
+          "guess": "BOXING"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "puzzle_id": "2026-12-28",
+  "news_date": "2026-12-28",
+  "grid": [
+    "#HISTORY#",
+    "###A####I",
+    "#S#W####N",
+    "METEOR##D",
+    "#C###A##I",
+    "#O#NVIDIA",
+    "#N###L##N",
+    "#D#######",
+    "#STORM###"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "HISTORY",
+      "clue": "His sub\u2011two\u2011hour marathon made him the second athlete ever to enter the record books for that feat.",
+      "topic": "sports",
+      "source": {
+        "title": "The athlete who made history 11 seconds too late",
+        "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SAWE",
+      "clue": "Kenyan who clinched the London Marathon title 11 seconds ahead of the sub\u2011two\u2011hour finisher.",
+      "topic": "sports",
+      "source": {
+        "title": "The athlete who made history 11 seconds too late",
+        "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "INDIAN",
+      "clue": "Citizen of the nation where Adalat AI was co\u2011founded.",
+      "topic": "other",
+      "source": {
+        "title": "Indian courts have more than 50 million pending cases - can AI help?",
+        "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "SECONDS",
+      "clue": "Unit of time that quantified the 11\u2011difference between the champion and runner\u2011up at the London Marathon.",
+      "topic": "sports",
+      "source": {
+        "title": "The athlete who made history 11 seconds too late",
+        "url": "https://www.bbc.co.uk/sport/athletics/articles/cr868d6wg9w3o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "METEOR",
+      "clue": "Bright streak that vaporises in Earth's atmosphere during the Quadrantid shower.",
+      "topic": "other",
+      "source": {
+        "title": "'Fireball' meteor shower to end the year and start 2027",
+        "url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "RAIL",
+      "clue": "Passengers were told to stay off this mode of transport in northern England on Sunday because of severe disruption.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
+        "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "NVIDIA",
+      "clue": "Chipmaker whose CEO\u2019s affair with a former Megaspeed executive ignited a global scandal.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+        "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "STORM",
+      "clue": "Powerful weather system forecast to hit the Northeast with up to 60 mph winds and up to 3 inches of rain.",
+      "topic": "other",
+      "source": {
+        "title": "US northeast braces for another powerful winter storm",
+        "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "KEJELCHA"
+        },
+        {
+          "word": "8A",
+          "guess": "STORM"
+        },
+        {
+          "word": "4D",
+          "guess": "SECONDS"
+        },
+        {
+          "word": "5A",
+          "guess": "METEOR"
+        },
+        {
+          "word": "2D",
+          "guess": "SAWE"
+        },
+        {
+          "word": "6D",
+          "guess": "RAIL"
+        },
+        {
+          "word": "7A",
+          "guess": "NVIDIA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "STORM"
+        },
+        {
+          "word": "4D",
+          "guess": "SECONDS"
+        },
+        {
+          "word": "5A",
+          "guess": "METEOR"
+        },
+        {
+          "word": "6D",
+          "guess": "RAIL"
+        },
+        {
+          "word": "7A",
+          "guess": "NVIDIA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "SECONDS"
+        },
+        {
+          "word": "5A",
+          "guess": "METEOR"
+        },
+        {
+          "word": "6D",
+          "guess": "RAIL"
+        },
+        {
+          "word": "7A",
+          "guess": "NVIDIA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

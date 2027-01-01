@@ -1,0 +1,26 @@
+{
+  "key": {
+    "kind": "player",
+    "persona": "current_affairs_fan",
+    "clue": "The historic Paris BHV department outlet closed after 170 years.",
+    "pattern": "S____",
+    "context_sha256": "a5c63aedf9953c18eeeac6286beeceb647664e3de172a739a7f94800ae9b3ced",
+    "model": "openai/gpt-oss-120b"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are solving a 9x9 news crossword as current_affairs_fan. Use only the provided news briefing and the clue/pattern to answer. If you can determine the answer with reasonable confidence, reply with EXACTLY ONE uppercase A-Z word matching the pattern and length. If you cannot determine the answer, reply with literally NO_ANSWER. Never include punctuation, quotes, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "News briefing:\n[other] TITLE: El Niño-linked heatwave in Bolivia kills 13, president says\n\n[current_affairs] TITLE: Historic Paris BHV department store closes after 170 years\nBODY: One of the most famous department stores in Paris, the BHV Marais, is closing its doors permanently on Sunday after 170 years in business.\n\nThe flagship store - known for selling a vast range of goods, from luxury pens to practical kitchen utensils - will close at 19:00 local time (18:00 GMT), as will its suburban branch in Le Chesnay-Rocquencourt.\n\nThe company was placed under restructuring proceedings in November, and no takeover bids met the necessary conditions.\n\nA former regular customer, Marie-Hélène Ferbours, told the AFP news agency that a part of France was disappearing as \"these department stores are going up in smoke\".\n\nFarid, 70, has been a BHV customer since childhood, according to Franceinfo.\n\nHe told the media outlet: \"People used to say to each other: 'Ah, we have to go to BHV! You're always going to get something because there are a thousand and one things there.'\"\n\nAs well as the Marais store, BHV Parly 2 - its suburban branch in Le Chesnay-Rocquencourt - will also close at the same time.\n\nOther regional stores, which are operated by a different company, Société des Grands Magasins (SGM), remain open.\n\nBHV (which stands for Bazar de l'Hôtel de Ville or City Hall Bazaar) first opened in 1856. It was founded by Xavier Ruel, a tanner's son and street hawker.\n\nBranded \"the cheapest in all Paris\", BHV initially specialised in tools and hardware, but branched out into men's and women's clothing, furniture, lighting, tableware and stationery.\n\nRuel's family continued running the business after his death in 1900. In 1991, the store was acquired by the Galeries Lafayette group, which sold the business to SGM in 2023.\n\nIn 2025, BHV was caught up in a controversy over a partnership with Shein, which allowed the Chinese fast-fashion giant to open its first permanent physical store in the world.\n\nThe department store had faced difficulties for some years. After SGM sold the two Paris-area stores at a loss in June 2026 to several of its executives, a turnaround \n\n[entertainment] TITLE: Deluxe albums are keeping us hooked - for better or worse\n\n[sports] TITLE: The basketball player who has a whole tribe watching him\n\nClue: The historic Paris BHV department outlet closed after 170 years.\nDirection: down\nLength: 5\nPattern: S____ (_ is unknown)\n\nAnswer (single A-Z word or NO_ANSWER):"
+      }
+    ]
+  },
+  "response": "STORE"
+}

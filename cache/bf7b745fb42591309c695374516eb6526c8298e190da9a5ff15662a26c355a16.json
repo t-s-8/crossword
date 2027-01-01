@@ -1,0 +1,23 @@
+{
+  "key": {
+    "answer": "VOICE",
+    "article_url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+    "model": "openai/gpt-oss-120b"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: VOICE\nHeadline: German voice actors who fear being dubbed out of existence by AI\nArticle: At the beginning of this year, hundreds of German dubbing actors stopped working for Netflix. The streaming giant had introduced new AI contracts and the actors feared that, if they were signed, their voices would eventually end up being replaced by an AI version of themselves.\n\nIn Germany, nearly all international movies, films and series are dubbed, so the role of the dubbing artist - or Synchronsprecher - is central to the audience's experience. Each foreign actor tends to have the same German voice throughout their career.\n\nWhat amounted to a boycott at the start has since lost some of its impetus. Some voice actors struggled with the loss of work. Then, last month, German film and TV actors' union BFFS negotiated a new contract with Netflix to add further protection for them.\n\nThe deal did not include an option to object to AI being trained on recordings of their voices.\n\nNetflix says its use of AI is in accordance with the law in the relevant territory.\n\nThat contract has divided Germany's dubbing community, and some of the country's most prominent voices have continued to oppose it and take on Netflix independently.\n\n\"We don't just want our culture to be taken away,\" says Patrick Winczewski, the German voice actor for Hugh Grant and Tom Cruise, who continues to object to the Netflix contract.\n\nFor Winczewski, the voice actor's contribution to German culture is in danger. He believes dubbing is an art form that goes beyond translating words to passing on cultural references and jokes.\n\nBut continuing the boycott also means \"great financial losses\", says Natascha Geisl\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "German dubbing artists fear AI will replace their spoken performances for Netflix."
+}

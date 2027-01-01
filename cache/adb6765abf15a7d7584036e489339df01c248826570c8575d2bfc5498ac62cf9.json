@@ -1,0 +1,23 @@
+{
+  "key": {
+    "answer": "ESTATE",
+    "article_url": "https://www.bbc.co.uk/news/articles/c6lyyjnxj509o?at_medium=RSS&at_campaign=rss",
+    "model": "openai/gpt-oss-120b"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: ESTATE\nHeadline: Guy Ritchie estate investigated over bird flu rule\nArticle: Film director Guy Ritchie's shooting estate is under investigation for a second time over alleged breaches of bird flu rules.\n\nThe latest allegations concern the spreading of feed on open ground, where wild birds could access it.\n\nHidden camera footage reportedly shows feed being sprayed across a track at the 1,100-acre Ashcombe Estate, on the Wiltshire-Dorset border, in December.\n\nThe Animal and Plant Health Agency (APHA) and Wiltshire Trading Standards are investigating the allegations. The Ashcombe Estate has been approached for comment.\n\nDonkey stuck up to his shoulders in mud rescued\n\nThe films and shows shot in the West in 2026\n\nThe AI socks inspired by a great grandmother\n\nThe Green Britain Foundation (GBF), which campaigns against shooting birds for sport, said its cameras recorded a truck-mounted hopper spreading feed on three occasions between 7 and 10 December.\n\nIt said pigeons, songbirds and crows were then seen feeding on the ground.\n\nDale Vince is founder of GBF and is also chairman of Forest Green Rovers FC. He said: \"We've presented evidence and an investigation is underway.\"\n\nUnder bird flu prevention rules introduced across England in November, feed must not be left on the ground where wild birds can access it.\n\nThe estate was previously investigated after the charity reported footage of feed being scattered on open ground in November 2025.\n\nWiltshire Council then provided the estate with advice about the relevant bird flu controls and biosecurity requirements.\n\nAn APHA spokesperson said: \"We take any potential breaches of the mandatory biosecurity measure\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "Location of the 1,100‑acre property under investigation for bird‑flu feed violations."
+}

@@ -5,7 +5,9 @@ from __future__ import annotations
 import calendar
 import html
 import json
+import os
 import re
+import tempfile
 from datetime import date as date_cls
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -20,6 +22,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 DATA_DIR = Path("data/days")
 BODY_MAX_CHARS = 2000
 BODY_MIN_CHARS = 200
+MIN_LINE_CHARS = 40
 REQUEST_TIMEOUT = 10
 USER_AGENT = "crossword-engine/0.1 (+https://github.com/t-s-8/crossword)"
 
@@ -57,6 +60,7 @@ _SKIP_TAGS = {
     "form",
     "button",
     "menu",
+    "figcaption",
 }
 _BLOCK_TAGS = {
     "p",
@@ -74,6 +78,64 @@ _BLOCK_TAGS = {
     "section",
     "blockquote",
 }
+
+_CHARSET_RE = re.compile(r"charset=([^\s;\"']+)", re.IGNORECASE)
+_CHROME_MARKER_RE = re.compile(
+    r"^\s*(?:image source|image caption|figure caption|share page|related topics|"
+    r"published\b|what information do we collect|watch:|read more\b|more on this story|"
+    r"sign up for|follow\s+bbc)",
+    re.IGNORECASE,
+)
+_RELATIVE_TIME_RE = re.compile(
+    r"\b(?:about\s+)?\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago\b",
+    re.IGNORECASE,
+)
+_SENTENCE_END_RE = re.compile(r"[.!?][\"')\]]*$")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff\u00ad]")
+
+
+def atomic_write_text(path: Path, content: str) -> None:
+    """Write text atomically via a temporary file in the same directory."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def _clean_unicode(text: str) -> str:
+    text = text.replace("\u00a0", " ")
+    text = _ZERO_WIDTH_RE.sub("", text)
+    return text
+
+
+def _decode_response(resp: requests.Response) -> str:
+    """Decode HTTP bytes using header charset when present, else utf-8 replace."""
+    content_type = ""
+    headers = getattr(resp, "headers", None)
+    if headers is not None:
+        content_type = str(headers.get("content-type") or headers.get("Content-Type") or "")
+    match = _CHARSET_RE.search(content_type)
+    encoding = match.group(1).strip() if match else "utf-8"
+
+    raw_bytes = getattr(resp, "content", None)
+    if isinstance(raw_bytes, (bytes, bytearray)):
+        try:
+            return bytes(raw_bytes).decode(encoding, errors="replace")
+        except LookupError:
+            return bytes(raw_bytes).decode("utf-8", errors="replace")
+
+    # Fallback for mock responses that only set .text
+    return str(getattr(resp, "text", ""))
 
 
 class _TextExtractor(HTMLParser):
@@ -108,31 +170,39 @@ class _TextExtractor(HTMLParser):
         if self._skip_depth == 0 and (not self._article_only or self._article_depth > 0):
             self._parts.append(data)
 
-    def get_text(self) -> str:
-        raw = html.unescape("".join(self._parts))
+    def get_text(self, *, filter_chrome: bool) -> str:
+        raw = _clean_unicode(html.unescape("".join(self._parts)))
         paragraphs = []
         for chunk in re.split(r"\n\s*\n+", raw):
             cleaned = re.sub(r"[ \t\r\f\v]+", " ", chunk).strip()
-            if cleaned:
-                paragraphs.append(cleaned)
+            if not cleaned:
+                continue
+            if filter_chrome:
+                if _CHROME_MARKER_RE.search(cleaned):
+                    continue
+                if _RELATIVE_TIME_RE.search(cleaned) and len(cleaned) < 80:
+                    continue
+                if len(cleaned) < MIN_LINE_CHARS and not _SENTENCE_END_RE.search(cleaned):
+                    continue
+            paragraphs.append(cleaned)
         return "\n\n".join(paragraphs)
 
 
-def strip_html(raw_html: str) -> str:
-    """Strip tags and page chrome while preserving paragraph breaks."""
+def strip_html(raw_html: str, *, filter_chrome: bool = True) -> str:
+    """Strip tags, invisible characters, and page chrome while keeping paragraphs."""
     if not raw_html:
         return ""
     article_parser = _TextExtractor(article_only=True)
     article_parser.feed(raw_html)
     article_parser.close()
-    article_text = article_parser.get_text()
+    article_text = article_parser.get_text(filter_chrome=filter_chrome)
     if len(article_text) >= BODY_MIN_CHARS:
         return article_text
 
     parser = _TextExtractor(article_only=False)
     parser.feed(raw_html)
     parser.close()
-    return parser.get_text()
+    return parser.get_text(filter_chrome=filter_chrome)
 
 
 def normalise_date_to_ist(raw_value: Any, parsed_struct: Any = None) -> str | None:
@@ -143,21 +213,18 @@ def normalise_date_to_ist(raw_value: Any, parsed_struct: Any = None) -> str | No
         dt = raw_value
     elif isinstance(raw_value, str) and raw_value.strip():
         text = raw_value.strip()
-        # 1. ISO 8601 (supports trailing Z and offsets)
         iso_candidate = text[:-1] + "+00:00" if text.endswith("Z") else text
         try:
             dt = datetime.fromisoformat(iso_candidate)
         except ValueError:
             pass
 
-        # 2. RFC 2822 / HTTP-date (e.g., "Wed, 30 Dec 2026 20:15:00 GMT")
         if dt is None:
             try:
                 dt = parsedate_to_datetime(text)
             except (TypeError, ValueError, IndexError):
                 pass
 
-        # 3. Additional common feed formats
         if dt is None:
             for fmt in (
                 "%Y/%m/%d %H:%M:%S %Z",
@@ -196,13 +263,14 @@ def _fetch_body(url: str, fallback_html: str, session: requests.Session) -> str:
             headers={"User-Agent": USER_AGENT},
         )
         if resp.status_code == 200:
-            text = strip_html(resp.text)
+            decoded = _decode_response(resp)
+            text = strip_html(decoded, filter_chrome=True)
             if len(text) >= BODY_MIN_CHARS:
                 return text[:BODY_MAX_CHARS]
     except requests.RequestException:
         pass
 
-    fallback = strip_html(fallback_html)
+    fallback = strip_html(fallback_html, filter_chrome=False)
     return fallback[:BODY_MAX_CHARS]
 
 
@@ -255,7 +323,7 @@ def fetch_day(
                     continue
 
                 url = str(entry.get("link") or "").strip()
-                title = strip_html(str(entry.get("title") or "")).strip()
+                title = strip_html(str(entry.get("title") or ""), filter_chrome=False).strip()
                 if not url.startswith("http") or not title:
                     continue
                 if url in seen_urls:
@@ -275,9 +343,8 @@ def fetch_day(
                     }
                 )
 
-    base_dir.mkdir(parents=True, exist_ok=True)
-    cache_path.write_text(
+    atomic_write_text(
+        cache_path,
         json.dumps(articles, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
     )
     return articles

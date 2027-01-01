@@ -1,0 +1,23 @@
+{
+  "key": {
+    "answer": "BANKSY",
+    "article_url": "https://www.bbc.co.uk/news/articles/cx5y1z5rdg3do?at_medium=RSS&at_campaign=rss",
+    "model": "openai/gpt-oss-120b"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the answer. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "Answer: BANKSY\nHeadline: Where are Banksy's Spraycation artworks five years on?\nArticle: It has been just over five years since enigmatic artist Banksy embarked on a tour of the East Anglian coastline and decorated its towns with several new street art pieces.\n\nFor his A Great British Spraycation series, he left his mark in King's Lynn, Great Yarmouth, Gorleston and Cromer in Norfolk, and Lowestoft and Oulton Broad in Suffolk.\n\nThe elusive creator, whose identity has never been officially confirmed, treated the region to 10 unique pieces in total, generating much excitement when locals awoke to find them.\n\nThis month Banksy paid tribute to the late Sir Michael Caine with a new street piece, but what has become of the works he left behind on his East of Anglian Spraycation?\n\nIn Suffolk, Banksy produced four works, not officially named but known as We're All on the Same Boat, in Oulton Broad; and Seagull & Chips, Sandcastle Girl and Cocktail Rat, in Lowestoft.\n\nWe're All on the Same Boat, in Nicholas Everitt Park, shows three children near what was originally a piece of a corrugated iron arranged to look like a boat, under the words: \"We're all in the same boat\".\n\nAccording to Nasima Begum, the Mayor of Lowestoft, it remains in situ.\n\n\"Gull and the Sandcastle Girl were removed and sold, and unfortunately, the Rat on a Deckchair was ruined almost immediately,\" she said.\n\n\"Someone splashed white paint or some sort of substance over it – such a terrible shame. I was lucky enough to see it with my children, hours before it was ruined.\"\n\nThe BBC reported in 2022 that Sandcastle Girl, located on the side of an old shop, had been valued between $200,000 and $400,000 bef\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "Anonymous street artist who staged a “Great British Spraycation” across Norfolk and Suffolk coasts five years ago."
+}

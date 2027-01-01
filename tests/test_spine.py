@@ -93,8 +93,9 @@ def test_player_stub_hits_exact_miss_limits() -> None:
 
 
 def test_round_puzzles_pass_checker() -> None:
-    paths = sorted(Path("puzzles").glob("round-*.json"))
+    paths = sorted(Path("puzzles").glob("*.json"))
     assert len(paths) == 5
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
+        assert path.stem == data["news_date"]
         assert check_puzzle.check(data) == [], f"{path} failed checker"

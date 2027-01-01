@@ -1,0 +1,224 @@
+{
+  "puzzle_id": "2026-12-29",
+  "news_date": "2026-12-29",
+  "grid": [
+    "HARRY####",
+    "O####E###",
+    "U####S###",
+    "S#C##T###",
+    "I#A#RAPID",
+    "N#N##T##E",
+    "GLASSES#B",
+    "##D#####T",
+    "PRANAV###"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "HARRY",
+      "clue": "Dominic McLaughlin portrays the titular wizard in the new HBO series.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
+        "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "HOUSING",
+      "clue": "National plan to be laid before Tynwald in spring 2027 will address this.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Man who sofa surfed for two years calls for housing action",
+        "url": "https://www.bbc.co.uk/news/articles/c34gnz0z52jko?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "ESTATE",
+      "clue": "Location of the 1,100\u2011acre property under investigation for bird\u2011flu feed violations.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Guy Ritchie estate investigated over bird flu rule",
+        "url": "https://www.bbc.co.uk/news/articles/c6lyyjnxj509o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "CANADA",
+      "clue": "Country whose film industry supplied stand\u2011in locations for American Psycho and Mean Girls.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Canada is turning its cultural hits into a soft power play",
+        "url": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 5,
+      "answer": "RAPID",
+      "clue": "Format of the world championship Pranav Venkatesh won in December 2026.",
+      "topic": "sports",
+      "source": {
+        "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
+        "url": "https://www.espn.com/chess/story/_/id/50901757/pranav-venkatesh-india-fide-rapid-world-champion-2026",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "DEBT",
+      "clue": "Citizens Advice reported a surge in people asking for help with unpaid obligations.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cost of living increases debt concerns",
+        "url": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "GLASSES",
+      "clue": "Meta's upcoming VR device is described as a lightweight pair of eyewear.",
+      "topic": "other",
+      "source": {
+        "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+        "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "PRANAV",
+      "clue": "20\u2011year\u2011old who became India's second FIDE World Rapid champion in 2026.",
+      "topic": "sports",
+      "source": {
+        "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
+        "url": "https://www.espn.com/chess/story/_/id/50901757/pranav-venkatesh-india-fide-rapid-world-champion-2026",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "4A",
+          "guess": "RAPID"
+        },
+        {
+          "word": "7A",
+          "guess": "PRANAV"
+        },
+        {
+          "word": "3D",
+          "guess": "CANADA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "HARRY"
+        },
+        {
+          "word": "5D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "4A",
+          "guess": "RAPID"
+        },
+        {
+          "word": "2D",
+          "guess": "ASHCOMBE"
+        },
+        {
+          "word": "7A",
+          "guess": "PRANAV"
+        },
+        {
+          "word": "3D",
+          "guess": "CANADA"
+        },
+        {
+          "word": "6A",
+          "guess": "GLASSES"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "DEBT"
+        },
+        {
+          "word": "4A",
+          "guess": "RAPID"
+        },
+        {
+          "word": "2D",
+          "guess": "ASHCOMB"
+        },
+        {
+          "word": "7A",
+          "guess": "PRANAV"
+        },
+        {
+          "word": "3D",
+          "guess": "CANADA"
+        },
+        {
+          "word": "6A",
+          "guess": "GLASSES"
+        },
+        {
+          "word": "1D",
+          "guess": "HOUSING"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

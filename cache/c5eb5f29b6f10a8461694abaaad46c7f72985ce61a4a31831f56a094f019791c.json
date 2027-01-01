@@ -1,0 +1,27 @@
+{
+  "key": {
+    "kind": "player",
+    "persona": "sports_fan",
+    "clue": "German dubbing artists fear AI will replace their spoken performances for Netflix.",
+    "pattern": "____E",
+    "context_sha256": "4085451acc05c6e394d19ca5c8423463fe4dfdef7f17910d305e2a4c752bd20d",
+    "provider": "google",
+    "model": "gemini-3.5-flash-lite"
+  },
+  "request": {
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are solving a 9x9 news crossword as sports_fan. Use only the provided news briefing and the clue/pattern to answer. If you can determine the answer with reasonable confidence, reply with EXACTLY ONE uppercase A-Z word matching the pattern and length. If you cannot determine the answer, reply with literally NO_ANSWER. Never include punctuation, quotes, or explanations."
+      },
+      {
+        "role": "user",
+        "content": "News briefing:\n[entertainment] TITLE: From call centre to composing music for Minecraft\n\n[current_affairs] TITLE: Boxing Day sales footfall down 11% year on year\n\n[other] TITLE: German voice actors who fear being dubbed out of existence by AI\n\n[current_affairs] TITLE: Keep the labels and sell it straight away - how to make money from unwanted Christmas presents\n\nClue: German dubbing artists fear AI will replace their spoken performances for Netflix.\nDirection: across\nLength: 5\nPattern: ____E (_ is unknown)\n\nAnswer (single A-Z word or NO_ANSWER):"
+      }
+    ]
+  },
+  "response": "VOICE"
+}

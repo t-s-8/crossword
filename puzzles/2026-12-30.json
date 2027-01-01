@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "2026-12-30",
+  "news_date": "2026-12-30",
+  "grid": [
+    "########C",
+    "########O",
+    "##G#CHINA",
+    "ROOT##N#S",
+    "##O###D#T",
+    "##GUCCI##",
+    "##L#U#A##",
+    "##E#B####",
+    "###BANKSY"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "COAST",
+      "clue": "Atlantic shoreline pummelled by a nor'easter that left up to 600,000 customers without power.",
+      "topic": "other",
+      "source": {
+        "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+        "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "GOOGLE",
+      "clue": "Company that said its Gemini AI code was stolen over Christmas.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Google says cutting-edge AI code stolen in Christmas hack",
+        "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "CHINA",
+      "clue": "Country where the Dune: Part Three premiere was cancelled.",
+      "topic": "entertainment",
+      "source": {
+        "title": "New Dune film to be released in China despite cancellation of premiere",
+        "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "INDIA",
+      "clue": "Country where Tata and TVS conglomerates are headquartered.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India's biggest corporate feuds that went public in 2026",
+        "url": "https://www.bbc.co.uk/news/articles/cqdr11k4ge82o?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "ROOT",
+      "clue": "England's all\u2011time leading run\u2011scorer, averaging 51.7 when batting at four.",
+      "topic": "sports",
+      "source": {
+        "title": "England to discuss moving Root and Brook up order",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/c9gkkmln345po?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "GUCCI",
+      "clue": "Luxury brand whose owner Kering\u2019s chief apologized for saying its top spenders are \u201cmilked like cows.\u201d",
+      "topic": "entertainment",
+      "source": {
+        "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+        "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "CUBA",
+      "clue": "Nation whose leader declared it will not kneel before the empire after a U.S. strike on a Havana shipyard.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cuba 'will not kneel before the empire', President D\u00edaz-Canel says",
+        "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "BANKSY",
+      "clue": "Anonymous street artist who staged a \u201cGreat British Spraycation\u201d across Norfolk and Suffolk coasts five years ago.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Where are Banksy's Spraycation artworks five years on?",
+        "url": "https://www.bbc.co.uk/news/articles/cx5y1z5rdg3do?at_medium=RSS&at_campaign=rss",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "COAST"
+        },
+        {
+          "word": "3A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "4D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "6A",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "2D",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "5A",
+          "guess": "ROOT"
+        },
+        {
+          "word": "7D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "8A",
+          "guess": "BANKSY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "COAST"
+        },
+        {
+          "word": "3A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "4D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "6A",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "2D",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "5A",
+          "guess": "ROOT"
+        },
+        {
+          "word": "7D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "8A",
+          "guess": "BANKSY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "ROOT"
+        },
+        {
+          "word": "2D",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "6A",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "4D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "3A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "7D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "8A",
+          "guess": "BANKSY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

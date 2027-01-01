@@ -1,4 +1,4 @@
-"""Run Gate 2 crossword generation from real news, candidates, and Groq clues."""
+"""Run daily crossword generation, write puzzles/<news_date>.json atomically, then play."""
 
 from __future__ import annotations
 
@@ -9,8 +9,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import check_puzzle
+import clues
 import creator
+import llm
 import news
+import player
 import terms
 
 
@@ -49,38 +52,80 @@ def main(argv: list[str] | None = None) -> int:
         "--out-dir",
         type=str,
         default="puzzles",
-        help="Output directory for round JSON files.",
+        help="Output directory for date-named puzzle JSON files.",
+    )
+    parser.add_argument(
+        "--max-clue-calls",
+        type=int,
+        default=80,
+        help="Maximum uncached clue LLM calls allowed for this run.",
+    )
+    parser.add_argument(
+        "--max-player-calls",
+        type=int,
+        default=200,
+        help="Maximum uncached player LLM calls allowed for this run.",
     )
     args = parser.parse_args(argv)
+
+    if args.max_clue_calls < 0:
+        raise SystemExit("--max-clue-calls must be >= 0")
+    if args.max_player_calls < 0:
+        raise SystemExit("--max-player-calls must be >= 0")
 
     dates = _resolve_dates(args.rounds, args.dates)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    clue_budget = clues.ClueCallBudget(args.max_clue_calls)
+    player_budget = clues.ClueCallBudget(args.max_player_calls)
+    player_provider, player_model = llm.resolve_provider_and_model("player")
+    print(f"Player: provider={player_provider}, model={player_model}")
 
-    for idx, news_date in enumerate(dates, start=1):
+    for news_date in dates:
+        out_path = out_dir / f"{news_date}.json"
         try:
             day = news.fetch_day(news_date)
             candidates = terms.extract_candidates(day)
             print(
-                f"round-{idx} ({news_date}): {len(day)} articles, {len(candidates)} candidates"
+                f"{news_date}: {len(day)} articles, {len(candidates)} candidates"
             )
             puzzle = creator.write_puzzle(
                 news_date,
                 day=day,
                 candidates=candidates,
-                puzzle_id=f"round-{idx}",
+                puzzle_id=news_date,
+                budget=clue_budget,
             )
+            non_play_errors = [
+                err for err in check_puzzle.check(puzzle) if err != "need one play per persona"
+            ]
+            if non_play_errors:
+                print(f"FAIL {news_date}: {non_play_errors}", file=sys.stderr)
+                return 1
+
+            # Write validated puzzle (without plays) first, then record plays.
+            news.atomic_write_text(out_path, json.dumps(puzzle, indent=2) + "\n")
+
+            puzzle["plays"] = [
+                player.play(puzzle, persona, day, budget=player_budget)
+                for persona in player.PERSONAS
+            ]
             errors = check_puzzle.check(puzzle)
             if errors:
-                print(f"FAIL round-{idx}: {errors}", file=sys.stderr)
+                print(f"FAIL {news_date}: {errors}", file=sys.stderr)
                 return 1
+            news.atomic_write_text(out_path, json.dumps(puzzle, indent=2) + "\n")
+            summary = ", ".join(
+                f"{p['persona']}={p['words_solved']}{'(G)' if p['gave_up'] else ''}"
+                for p in puzzle["plays"]
+            )
+            print(f"  plays: {summary}")
         except Exception as exc:
-            print(f"ERROR round-{idx} ({news_date}): {exc}", file=sys.stderr)
+            print(f"ERROR {news_date}: {exc}", file=sys.stderr)
             return 1
 
-        out_path = out_dir / f"round-{idx}.json"
-        out_path.write_text(json.dumps(puzzle, indent=2) + "\n", encoding="utf-8")
-
+    print(f"Clue calls used: {clue_budget.used}/{clue_budget.limit}")
+    print(f"Player calls used: {player_budget.used}/{player_budget.limit}")
     return 0
 
 

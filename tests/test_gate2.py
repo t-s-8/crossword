@@ -135,13 +135,69 @@ def test_extract_candidates_rules_and_deduplication() -> None:
     assert by_ans["ARSENAL"]["paragraph_index"] == 1
     assert "THE" not in by_ans
     assert "2026" not in by_ans
-    assert all(re.fullmatch(r"[A-Z]{3,12}", c["answer"]) for c in cands)
+    assert all(re.fullmatch(r"[A-Z]{4,12}", c["answer"]) for c in cands)
+    assert all(c["paragraph_index"] >= 0 for c in cands)
     assert len(cands) == len(by_ans)
 
 
+def test_extract_candidates_rejects_headline_only_short_and_fragments() -> None:
+    day = [
+        {
+            "title": "HeadlineOnly BHV ISS TVS Indo-Pacific update",
+            "url": "https://example.com/h1",
+            "published_date": "2026-12-30",
+            "source_feed": "https://feeds.example.com/s",
+            "topic": "current_affairs",
+            "body": (
+                "Officials met during the Indo-Pacific summit in Geneva.\n\n"
+                "Delegates discussed regional stability and trade."
+            ),
+        }
+    ]
+    cands = terms.extract_candidates(day)
+    answers = {c["answer"] for c in cands}
+    assert "HEADLINEONLY" not in answers
+    assert "BHV" not in answers
+    assert "ISS" not in answers
+    assert "TVS" not in answers
+    assert "INDO" not in answers
+    assert "PACIFIC" not in answers
+    assert "GENEVA" in answers
+
+
+def test_encoding_and_chrome_cleanup() -> None:
+    raw_html = (
+        "<html><body>"
+        "<p>Image source, Getty Images</p>"
+        "<p>Image caption, Crowd outside stadium</p>"
+        "<p>Share page</p>"
+        "<p>Related topics</p>"
+        "<p>Published 2 days ago</p>"
+        "<p>Short menu item</p>"
+        "<p>Cuban President Miguel D\u00edaz-Canel spoke in\u00a0Havana\u200b today about the strike.</p>"
+        "</body></html>"
+    )
+    resp = MagicMock()
+    resp.headers = {"content-type": "text/html"}
+    resp.content = raw_html.encode("utf-8")
+    decoded = news._decode_response(resp)
+    cleaned = news.strip_html(decoded, filter_chrome=True)
+    assert "Â" not in cleaned
+    assert "\u00a0" not in cleaned
+    assert "\u200b" not in cleaned
+    assert "Image source" not in cleaned
+    assert "Image caption" not in cleaned
+    assert "Share page" not in cleaned
+    assert "Related topics" not in cleaned
+    assert "Published 2 days ago" not in cleaned
+    assert "Short menu item" not in cleaned
+    assert "Cuban President Miguel Díaz-Canel spoke in Havana today about the strike." == cleaned
+
+
 def test_write_clue_retries_on_leak_and_uses_cache(tmp_path: Path) -> None:
-    cand = {"answer": "ARSENAL", "topic": "sports"}
+    cand = {"answer": "ARSENAL", "topic": "sports", "article_url": "https://example.com/arsenal"}
     article = {
+        "url": "https://example.com/arsenal",
         "title": "North London club wins late",
         "body": "The team scored in stoppage time to win 2-1 at home.",
     }
@@ -158,10 +214,99 @@ def test_write_clue_retries_on_leak_and_uses_cache(tmp_path: Path) -> None:
     assert len(calls) == 2
     assert all(c["temperature"] == 0 for c in calls)
 
-    # Reusing cache makes zero extra LLM calls.
-    clue2 = clues.write_clue(cand, article, llm=fake_llm, cache_dir=tmp_path, model="test-m")
+    # Changing title/body still hits the cache because cache key is (answer, article_url, model).
+    edited_article = {
+        "url": "https://example.com/arsenal",
+        "title": "Completely different headline text",
+        "body": "Completely different body text after cleanup.",
+    }
+    clue2 = clues.write_clue(
+        cand, edited_article, llm=fake_llm, cache_dir=tmp_path, model="test-m"
+    )
     assert clue2 == clue
     assert len(calls) == 2
+
+
+def test_write_clue_retries_on_429_and_succeeds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class FakeRateLimitError(Exception):
+        status_code = 429
+
+    class FakeServerError(Exception):
+        status_code = 503
+
+    waits: list[int] = []
+    monkeypatch.setattr(clues.time, "sleep", lambda seconds: waits.append(seconds))
+
+    attempts = 0
+
+    def flaky_llm(_payload: dict) -> str:
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise FakeRateLimitError("rate limited")
+        if attempts == 2:
+            raise FakeServerError("transient outage")
+        return "North London club that scored in stoppage time to win 2-1."
+
+    cand = {"answer": "ARSENAL", "topic": "sports", "article_url": "https://example.com/429"}
+    article = {
+        "url": "https://example.com/429",
+        "title": "Late winner",
+        "body": "North London club scored in stoppage time.",
+    }
+    clue = clues.write_clue(cand, article, llm=flaky_llm, cache_dir=tmp_path, model="test-m")
+    assert clue == "North London club that scored in stoppage time to win 2-1."
+    assert attempts == 3
+    assert waits == [2, 4]
+    stderr = capsys.readouterr().err
+    assert "retry 1/6" in stderr and "2s" in stderr
+    assert "retry 2/6" in stderr and "4s" in stderr
+
+
+def test_write_clue_exhausts_backoff_and_raises(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class FakeRateLimitError(Exception):
+        status_code = 429
+
+    waits: list[int] = []
+    monkeypatch.setattr(clues.time, "sleep", lambda seconds: waits.append(seconds))
+
+    def always_429(_payload: dict) -> str:
+        raise FakeRateLimitError("still limited")
+
+    cand = {"answer": "ARSENAL", "topic": "sports", "article_url": "https://example.com/429x"}
+    article = {"url": "https://example.com/429x", "title": "Title", "body": "Body text."}
+    with pytest.raises(FakeRateLimitError):
+        clues.write_clue(cand, article, llm=always_429, cache_dir=tmp_path, model="test-m")
+    assert waits == [2, 4, 8, 16, 32]
+
+
+def test_max_clue_calls_guard_stops_early(tmp_path: Path) -> None:
+    budget = clues.ClueCallBudget(1)
+    cand = {"answer": "ARSENAL", "topic": "sports", "article_url": "https://example.com/b1"}
+    article = {"url": "https://example.com/b1", "title": "Title", "body": "Body text."}
+    clues.write_clue(
+        cand,
+        article,
+        llm=lambda _p: "First valid clue for the match.",
+        cache_dir=tmp_path,
+        model="test-m",
+        budget=budget,
+    )
+    cand2 = {"answer": "CHELSEA", "topic": "sports", "article_url": "https://example.com/b2"}
+    article2 = {"url": "https://example.com/b2", "title": "Title", "body": "Body text."}
+    with pytest.raises(clues.ClueCallBudgetExceeded, match="Clue call limit reached"):
+        clues.write_clue(
+            cand2,
+            article2,
+            llm=lambda _p: "Second valid clue for the match.",
+            cache_dir=tmp_path,
+            model="test-m",
+            budget=budget,
+        )
 
 
 def test_write_clue_raises_if_retry_still_leaks(tmp_path: Path) -> None:
@@ -241,10 +386,11 @@ def test_creator_builds_valid_puzzle_with_mock_llm(tmp_path: Path) -> None:
         day=day,
         candidates=cands,
         llm=fake_llm,
-        puzzle_id="round-1",
+        puzzle_id="2026-12-30",
         cache_dir=tmp_path,
         model="test-m",
     )
-    assert check_puzzle.check(puzzle) == []
+    assert puzzle["plays"] == []
+    assert check_puzzle.check(puzzle) == ["need one play per persona"]
     assert all(w["source"]["published_date"] == "2026-12-30" for w in puzzle["words"])
     assert len(list(tmp_path.glob("*.json"))) == 8
