@@ -35,18 +35,24 @@ def _sample_and_day() -> tuple[dict, list[dict]]:
     return puzzle, day
 
 
-def test_knowledge_boundary_redacts_all_titles_and_excludes_out_of_beat_bodies() -> None:
+def test_knowledge_boundary_redacts_cross_beat_body_answers_and_all_titles() -> None:
     puzzle, day = _sample_and_day()
+    # Inject a cross-beat answer ("ALBUM", entertainment) into a sports body.
+    sports_art = next(a for a in day if a["topic"] == "sports")
+    sports_art["body"] += " Mentions ALBUM in passing."
     for persona, beat in player.PERSONA_BEATS.items():
         ctx = player.build_context(puzzle, persona, day)
         for article in day:
             assert "[REDACTED]" in ctx
             if article["topic"] == beat:
-                assert article["body"] in ctx
+                if beat == "sports":
+                    assert "Mentions [REDACTED] in passing." in ctx
+                    assert "ALBUM" not in ctx
+                else:
+                    assert article["body"] in ctx
             else:
                 assert article["body"] not in ctx
                 assert f"SECRET_BODY_{article['topic'].upper()}" not in ctx
-                # Out-of-beat title is present in redacted form, never raw answer-leaking title.
                 assert f"[{article['topic']}] TITLE:" in ctx
                 assert article["title"] not in ctx
 

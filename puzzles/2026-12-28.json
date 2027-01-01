@@ -19,7 +19,7 @@
       "row": 1,
       "col": 2,
       "answer": "HISTORY",
-      "clue": "His near\u2011two\u2011hour marathon ensured his name would be listed among past landmark achievements.",
+      "clue": "The label given to the athlete\u2019s under\u2011two\u2011hour marathon, despite finishing second by 11 seconds.",
       "topic": "sports",
       "source": {
         "title": "The athlete who made history 11 seconds too late",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 4,
       "answer": "SAWE",
-      "clue": "Kenyan who finished 11 seconds ahead of the sub\u2011two\u2011hour marathoner.",
+      "clue": "He won the London Marathon by 11 seconds ahead of the sub\u2011two\u2011hour runner.",
       "topic": "sports",
       "source": {
         "title": "The athlete who made history 11 seconds too late",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 9,
       "answer": "INDIAN",
-      "clue": "Pertaining to the nation whose courts hold over 50 million pending cases.",
+      "clue": "The adjective describing the courts facing a 50\u2011million\u2011case backlog in the BBC report.",
       "topic": "other",
       "source": {
         "title": "Indian courts have more than 50 million pending cases - can AI help?",
@@ -61,7 +61,7 @@
       "row": 3,
       "col": 2,
       "answer": "SECONDS",
-      "clue": "The time increment that measured the 11\u2011unit gap between the London Marathon winner and the runner\u2011up.",
+      "clue": "The margin by which Sabastian Sawe beat Yomif Kejelcha in the London Marathon.",
       "topic": "sports",
       "source": {
         "title": "The athlete who made history 11 seconds too late",
@@ -75,7 +75,7 @@
       "row": 4,
       "col": 1,
       "answer": "METEOR",
-      "clue": "Sand\u2011sized particles vaporise in Earth's atmosphere, producing brief streaks of light.",
+      "clue": "A bright fireball that vaporises a grain\u2011size particle in Earth's atmosphere at up to 70 km s\u207b\u00b9.",
       "topic": "other",
       "source": {
         "title": "'Fireball' meteor shower to end the year and start 2027",
@@ -89,7 +89,7 @@
       "row": 4,
       "col": 6,
       "answer": "RAIL",
-      "clue": "Network where passengers were urged not to travel on Sunday due to severe disruption.",
+      "clue": "The metal used for the tracks on the East Coast Mainline warned about on 27 December.",
       "topic": "current_affairs",
       "source": {
         "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
@@ -103,7 +103,7 @@
       "row": 6,
       "col": 4,
       "answer": "NVIDIA",
-      "clue": "Chipmaker whose GPUs were at the center of a Singapore corruption case involving illegal server transfers.",
+      "clue": "Chip maker whose processors were part of a 576\u2011server illegal transfer uncovered by Singapore authorities in 2024.",
       "topic": "current_affairs",
       "source": {
         "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 2,
       "answer": "STORM",
-      "clue": "Winds of up to 60 mph may topple power lines as the nor'easter sweeps the Atlantic coast.",
+      "clue": "Late Sunday, a weather system expected to bring up to 60 mph winds to the Atlantic coast from North Carolina to Maine.",
       "topic": "other",
       "source": {
         "title": "US northeast braces for another powerful winter storm",
@@ -146,27 +146,23 @@
         },
         {
           "word": "6D",
-          "guess": "RAIL"
+          "guess": ""
         },
         {
-          "word": "7A",
-          "guess": "NVIDIA"
+          "word": "6D",
+          "guess": ""
         },
         {
           "word": "1A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "guess": "HISTORY"
         },
         {
           "word": "8A",
           "guess": "STORM"
         },
         {
-          "word": "1A",
-          "guess": "HISTORY"
+          "word": "7A",
+          "guess": "NVIDIA"
         },
         {
           "word": "3D",
@@ -174,7 +170,7 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 8,
+      "words_solved": 7,
       "outcomes": [
         {
           "word": "1A",
@@ -198,7 +194,7 @@
         },
         {
           "word": "6D",
-          "result": "solved"
+          "result": "no_answer"
         },
         {
           "word": "7A",
@@ -225,7 +221,7 @@
         },
         {
           "word": "4D",
-          "guess": "SECONDS"
+          "guess": ""
         },
         {
           "word": "6D",
@@ -237,7 +233,11 @@
         },
         {
           "word": "2D",
-          "guess": ""
+          "guess": "STEE"
+        },
+        {
+          "word": "4D",
+          "guess": "SECONDS"
         },
         {
           "word": "3D",
@@ -249,7 +249,7 @@
         },
         {
           "word": "1A",
-          "guess": "RUNNERU"
+          "guess": "SECONDS"
         }
       ],
       "gave_up": false,
@@ -261,7 +261,7 @@
         },
         {
           "word": "2D",
-          "result": "no_answer"
+          "result": "wrong"
         },
         {
           "word": "3D",
@@ -328,7 +328,7 @@
         },
         {
           "word": "1A",
-          "guess": "DIAMOND"
+          "guess": "SECONDS"
         }
       ],
       "gave_up": false,

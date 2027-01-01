@@ -1,4 +1,4 @@
-"""Build real daily crossword puzzles with history-driven self-improvement."""
+"""Build real daily crossword puzzles with forced-exploration history adaptation."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ MAX_GRID_ATTEMPTS = 20
 WORDS_NEEDED = check_puzzle.WORDS
 GRID_MIN_LEN = 4
 GRID_MAX_LEN = check_puzzle.SIZE
+VARIANT_ORDER = tuple(clues.CLUE_VARIANTS.keys())
 
 _CLUE_STOP = frozenset(
     {
@@ -56,7 +57,6 @@ def _sentence_clue_score(word: str, clue: str, body: str) -> float:
         if re.search(rf"(?<!^)(?<![.!?]\s)\b{re.escape(word.title())}\b", sentence):
             score += 1.0
 
-        # Closer token distance to the shared clue anchors breaks ties honestly.
         target_idxs = [i for i, t in enumerate(raw_tokens) if t == target]
         anchor_idxs = [i for i, t in enumerate(raw_tokens) if t in shared]
         if target_idxs and anchor_idxs:
@@ -84,33 +84,46 @@ def is_guess_closer_to_clue(
 
 
 def analyze_history(history: list[dict] | None) -> dict[str, Any]:
-    """Summarize prior rounds' feedback into concrete creator constraints and weights."""
+    """Summarize prior rounds' feedback into concrete creator constraints and weights.
+
+    - Prior answers are excluded from future rounds.
+    - Clue defects (wrong guess scored closer than stored answer) ban that clue
+      shape so the clue is rewritten rather than dropping the answer word.
+    - Forced exploration runs each clue variant at least once in fixed order
+      before exploiting the highest-scoring variant.
+    """
     rows = list(history or [])
     used_answers: set[str] = set()
-    defective_answers: set[str] = set()
+    clue_defects: list[dict[str, str]] = []
     banned_shapes: set[str] = set()
-    variant_solves: dict[str, int] = {v: 0 for v in clues.CLUE_VARIANTS}
-    variant_total: dict[str, int] = {v: 0 for v in clues.CLUE_VARIANTS}
-    variant_words: dict[str, int] = {v: 0 for v in clues.CLUE_VARIANTS}
-    variant_all_declined: dict[str, int] = {v: 0 for v in clues.CLUE_VARIANTS}
+    variant_rounds: dict[str, int] = {v: 0 for v in VARIANT_ORDER}
+    variant_solves: dict[str, int] = {v: 0 for v in VARIANT_ORDER}
+    variant_total: dict[str, int] = {v: 0 for v in VARIANT_ORDER}
+    variant_words: dict[str, int] = {v: 0 for v in VARIANT_ORDER}
+    variant_all_declined: dict[str, int] = {v: 0 for v in VARIANT_ORDER}
 
     for entry in rows:
-        for ans in entry.get("defective_answers") or []:
-            if isinstance(ans, dict):
-                defective_answers.add(str(ans.get("answer") or "").upper())
-            else:
-                defective_answers.add(str(ans).upper())
+        round_variant = str(entry.get("clue_variant") or clues.DEFAULT_CLUE_VARIANT)
+        if round_variant in variant_rounds:
+            variant_rounds[round_variant] += 1
+
+        for defect in entry.get("clue_defects") or []:
+            if isinstance(defect, dict):
+                clue_defects.append(defect)
+                d_clue = str(defect.get("clue") or "")
+                if d_clue:
+                    banned_shapes.add(clues.clue_shape(d_clue))
 
         for shape in entry.get("banned_shapes") or []:
             banned_shapes.add(str(shape))
 
-        round_variant = str(entry.get("clue_variant") or clues.DEFAULT_CLUE_VARIANT)
         for w in entry.get("words") or []:
             ans = str(w.get("answer") or "").upper()
             if ans:
                 used_answers.add(ans)
             v = str(w.get("clue_variant") or round_variant)
             if v not in variant_total:
+                variant_rounds[v] = 0
                 variant_solves[v] = 0
                 variant_total[v] = 0
                 variant_words[v] = 0
@@ -129,9 +142,8 @@ def analyze_history(history: list[dict] | None) -> dict[str, Any]:
                     if clue_text:
                         banned_shapes.add(clues.clue_shape(clue_text))
 
-    # Score variants relatively so penalties never crush all variants to a flat floor.
     raw_scores: dict[str, float] = {}
-    for v in clues.CLUE_VARIANTS:
+    for v in VARIANT_ORDER:
         solve_rate = (variant_solves[v] + 1.0) / (variant_total[v] + 2.0)
         decline_rate = variant_all_declined[v] / max(1, variant_words[v])
         raw_scores[v] = solve_rate - 0.15 * decline_rate
@@ -139,40 +151,66 @@ def analyze_history(history: list[dict] | None) -> dict[str, Any]:
     best_raw = max(raw_scores.values())
     weights: dict[str, float] = {
         v: round(math.exp(2.0 * (raw_scores[v] - best_raw)), 3)
-        for v in clues.CLUE_VARIANTS
+        for v in VARIANT_ORDER
     }
 
-    # Pick the highest-weighted variant; tie-break deterministically by least-explored then order.
-    ranked_variants = sorted(
-        clues.CLUE_VARIANTS.keys(),
-        key=lambda v: (-raw_scores[v], variant_total[v], list(clues.CLUE_VARIANTS.keys()).index(v)),
-    )
-    selected_variant = ranked_variants[0]
+    untried = [v for v in VARIANT_ORDER if variant_rounds[v] == 0]
+    if untried:
+        selection_mode = "explore"
+        selected_variant = untried[0]
+        tried_n = len(VARIANT_ORDER) - len(untried)
+        mode_note = (
+            f"Forced exploration ({tried_n + 1}/{len(VARIANT_ORDER)}): "
+            f"trying '{selected_variant}' before exploiting"
+        )
+    else:
+        selection_mode = "exploit"
+        ranked = sorted(
+            VARIANT_ORDER,
+            key=lambda v: (-raw_scores[v], variant_total[v], VARIANT_ORDER.index(v)),
+        )
+        selected_variant = ranked[0]
+        best_s = variant_solves[selected_variant]
+        best_t = variant_total[selected_variant]
+        rate_pct = (100.0 * best_s / best_t) if best_t else 0.0
+        mode_note = (
+            f"Exploiting '{selected_variant}' ({best_s}/{best_t}, {rate_pct:.1f}% solve rate, "
+            f"weights {weights}) after exploring all {len(VARIANT_ORDER)} variants"
+        )
 
     changes: list[str] = []
     if used_answers:
         changes.append(f"Excluded {len(used_answers)} previously used answer(s)")
-    if defective_answers:
+    if clue_defects:
+        summary = ", ".join(
+            f"{d.get('word')}->{d.get('guess')}" for d in clue_defects[:5]
+        )
         changes.append(
-            f"Excluded defective answer(s): {', '.join(sorted(defective_answers))}"
+            f"Logged {len(clue_defects)} clue defect(s) for rewrite ({summary}); kept answers in pool"
         )
     if banned_shapes:
         openers = sorted({s.split("|", 1)[0] for s in banned_shapes if "|" in s})
         changes.append(
-            f"Banned {len(banned_shapes)} declined clue shape(s) ({', '.join(openers[:4])})"
+            f"Banned {len(banned_shapes)} clue shape(s) ({', '.join(openers[:4])})"
         )
-    if rows:
-        changes.append(
-            f"Weighted clue variants {weights}; selected '{selected_variant}'"
-        )
-    else:
-        changes.append(f"Baseline round (no history); selected '{selected_variant}'")
+    changes.append(mode_note)
 
     return {
         "used_answers": used_answers,
-        "defective_answers": defective_answers,
+        "clue_defects": clue_defects,
         "banned_shapes": banned_shapes,
         "variant_weights": weights,
+        "variant_stats": {
+            v: {
+                "rounds": variant_rounds[v],
+                "solves": variant_solves[v],
+                "total": variant_total[v],
+                "all_declined": variant_all_declined[v],
+                "weight": weights[v],
+            }
+            for v in VARIANT_ORDER
+        },
+        "selection_mode": selection_mode,
         "selected_variant": selected_variant,
         "changes": changes,
     }
@@ -184,6 +222,7 @@ def build_feedback(
     *,
     clue_variant: str,
     variant_weights: dict[str, float],
+    selection_mode: str,
     changes_applied: list[str],
 ) -> dict[str, Any]:
     """Build the data/feedback/<date>.json record after a round completes."""
@@ -199,7 +238,7 @@ def build_feedback(
     }
 
     words_feedback: list[dict[str, Any]] = []
-    newly_defective: list[dict[str, str]] = []
+    newly_defective_clues: list[dict[str, str]] = []
     newly_banned_shapes: list[str] = []
 
     for w in puzzle["words"]:
@@ -227,15 +266,22 @@ def build_feedback(
                 wrong_guesses[who] = misses
                 for g in misses:
                     if is_guess_closer_to_clue(g, ans, clue_text, body):
-                        if not any(d["answer"] == ans for d in newly_defective):
-                            newly_defective.append(
+                        if not any(
+                            d["word"] == ans and d["guess"] == g
+                            for d in newly_defective_clues
+                        ):
+                            newly_defective_clues.append(
                                 {
-                                    "answer": ans,
+                                    "word": ans,
+                                    "clue": clue_text,
                                     "guess": g,
                                     "persona": who,
                                     "reason": f"wrong guess '{g}' matched clue/article closer than '{ans}'",
                                 }
                             )
+                        shape = clues.clue_shape(clue_text)
+                        if shape not in newly_banned_shapes:
+                            newly_banned_shapes.append(shape)
 
         if word_outcomes and all(r == "no_answer" for r in word_outcomes.values()):
             shape = clues.clue_shape(clue_text)
@@ -257,17 +303,18 @@ def build_feedback(
     return {
         "news_date": puzzle["news_date"],
         "clue_variant": clue_variant,
+        "selection_mode": selection_mode,
         "clue_variant_weights": variant_weights,
         "personas": personas_summary,
         "words": words_feedback,
-        "defective_answers": newly_defective,
+        "clue_defects": newly_defective_clues,
         "banned_shapes": newly_banned_shapes,
         "changes_applied": changes_applied,
     }
 
 
 def _select_initial_pool(eligible: list[dict]) -> list[dict]:
-    """Order eligible candidates preferring topic variety and strong salience."""
+    """Order eligible candidates preferring topic variety (including `other`)."""
     by_topic: dict[str, list[dict]] = {}
     for cand in eligible:
         by_topic.setdefault(cand["topic"], []).append(cand)
@@ -310,11 +357,11 @@ def write_puzzle(
     budget: clues.ClueCallBudget | None = None,
     max_attempts: int = MAX_GRID_ATTEMPTS,
 ) -> dict:
-    """Select 8 unused non-defective candidates, pack a valid 9x9 grid, and write clues."""
+    """Select 8 unused candidates (including `other`), pack a 9x9 grid, and write clues."""
     date_cls.fromisoformat(date)
     articles_by_url = {str(a["url"]): a for a in day}
     plan = analyze_history(history)
-    excluded = plan["used_answers"] | plan["defective_answers"]
+    excluded = plan["used_answers"]
     selected_variant = plan["selected_variant"]
     banned_shapes = plan["banned_shapes"]
 

@@ -19,7 +19,7 @@
       "row": 1,
       "col": 1,
       "answer": "HARRY",
-      "clue": "Dominic McLaughlin portrays the boy who lived in the new series.",
+      "clue": "Dominic McLaughlin portrays this wizard in the new series.",
       "topic": "entertainment",
       "source": {
         "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 1,
       "answer": "HOUSING",
-      "clue": "He secured a new home after staying at a charity shelter.",
+      "clue": "National plan to be presented to Tynwald in spring 2027 aims to boost supply, brownfield regeneration, first\u2011time buyer scheme and social ___.",
       "topic": "current_affairs",
       "source": {
         "title": "Man who sofa surfed for two years calls for housing action",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 6,
       "answer": "ESTATE",
-      "clue": "Location where a 1,100\u2011acre property is under investigation for spreading bird\u2011feed on open ground.",
+      "clue": "Ashcombe property was placed under a bird\u2011flu probe in December.",
       "topic": "entertainment",
       "source": {
         "title": "Guy Ritchie estate investigated over bird flu rule",
@@ -61,7 +61,7 @@
       "row": 4,
       "col": 3,
       "answer": "CANADA",
-      "clue": "The nation whose film industry supplied generic backdrops for American Psycho and Mean Girls.",
+      "clue": "Nation whose government, led by Premier Carney, is doubling down on arts support in 2024.",
       "topic": "entertainment",
       "source": {
         "title": "Canada is turning its cultural hits into a soft power play",
@@ -75,7 +75,7 @@
       "row": 5,
       "col": 5,
       "answer": "RAPID",
-      "clue": "The speed category in which Pranav Venkatesh claimed his 2026 world title.",
+      "clue": "The speed\u2011focused chess format in which Pranav Venkatesh secured his 2026 world title.",
       "topic": "sports",
       "source": {
         "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
@@ -89,7 +89,7 @@
       "row": 5,
       "col": 9,
       "answer": "DEBT",
-      "clue": "Citizens Advice urged those burdened by unpaid bills to seek help.",
+      "clue": "Citizens Advice Guernsey said it had seen a rise in people seeking help with money owed over the last 12 months.",
       "topic": "current_affairs",
       "source": {
         "title": "Cost of living increases debt concerns",
@@ -103,7 +103,7 @@
       "row": 7,
       "col": 1,
       "answer": "GLASSES",
-      "clue": "Meta unveiled a lightweight VR device resembling eyewear at its Connect demo.",
+      "clue": "Meta Connect revealed a lightweight head\u2011worn display, called a pair of eyewear, that will launch in early 2027.",
       "topic": "other",
       "source": {
         "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 1,
       "answer": "PRANAV",
-      "clue": "He clinched the 2026 FIDE World Rapid title after beating Praggnanandhaa in the final round.",
+      "clue": "20\u2011year\u2011old who became India\u2019s second open\u2011section FIDE World Rapid Champion in December 2026.",
       "topic": "sports",
       "source": {
         "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
@@ -142,35 +142,63 @@
         },
         {
           "word": "2D",
-          "guess": ""
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 0,
-      "outcomes": [
-        {
-          "word": "1A",
-          "result": "no_answer"
-        },
-        {
-          "word": "1D",
-          "result": "no_answer"
-        },
-        {
-          "word": "2D",
-          "result": "no_answer"
-        },
-        {
-          "word": "3D",
-          "result": "no_answer"
+          "guess": "ESTATE"
         },
         {
           "word": "4A",
-          "result": "no_answer"
+          "guess": "RAPID"
         },
         {
           "word": "5D",
-          "result": "no_answer"
+          "guess": "DEBT"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": "HOUSING"
+        },
+        {
+          "word": "1A",
+          "guess": "HARRY"
+        },
+        {
+          "word": "3D",
+          "guess": "CANADA"
+        },
+        {
+          "word": "7A",
+          "guess": "PRANAV"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "solved"
+        },
+        {
+          "word": "1D",
+          "result": "solved"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4A",
+          "result": "solved"
+        },
+        {
+          "word": "5D",
+          "result": "solved"
         },
         {
           "word": "6A",
@@ -178,7 +206,7 @@
         },
         {
           "word": "7A",
-          "result": "no_answer"
+          "result": "solved"
         }
       ]
     },
@@ -193,11 +221,23 @@
         },
         {
           "word": "1D",
-          "guess": ""
+          "guess": "HOUSING"
+        },
+        {
+          "word": "1A",
+          "guess": "HARRY"
         },
         {
           "word": "2D",
-          "guess": "SETTIN"
+          "guess": "ESTATE"
+        },
+        {
+          "word": "4A",
+          "guess": "RAPID"
+        },
+        {
+          "word": "5D",
+          "guess": "DEBT"
         },
         {
           "word": "3D",
@@ -206,26 +246,10 @@
         {
           "word": "7A",
           "guess": "PRANAV"
-        },
-        {
-          "word": "4A",
-          "guess": "BLITZ"
-        },
-        {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "1A",
-          "guess": "HARRY"
-        },
-        {
-          "word": "5D",
-          "guess": "DEBT"
         }
       ],
       "gave_up": false,
-      "words_solved": 4,
+      "words_solved": 7,
       "outcomes": [
         {
           "word": "1A",
@@ -233,11 +257,11 @@
         },
         {
           "word": "1D",
-          "result": "no_answer"
+          "result": "solved"
         },
         {
           "word": "2D",
-          "result": "wrong"
+          "result": "solved"
         },
         {
           "word": "3D",
@@ -245,7 +269,7 @@
         },
         {
           "word": "4A",
-          "result": "wrong"
+          "result": "solved"
         },
         {
           "word": "5D",
@@ -268,15 +292,15 @@
       "attempts": [
         {
           "word": "6A",
-          "guess": "HEADSET"
+          "guess": "GLASSES"
         },
         {
           "word": "1D",
-          "guess": "GELLING"
+          "guess": "HOUSING"
         },
         {
           "word": "2D",
-          "guess": ""
+          "guess": "ESTATE"
         },
         {
           "word": "3D",
@@ -284,47 +308,59 @@
         },
         {
           "word": "4A",
-          "guess": "BLITZ"
+          "guess": "RAPID"
         },
         {
-          "word": "2D",
-          "guess": "WILTSE"
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 0,
-      "outcomes": [
+          "word": "3D",
+          "guess": ""
+        },
         {
           "word": "1A",
-          "result": "no_answer"
-        },
-        {
-          "word": "1D",
-          "result": "wrong"
-        },
-        {
-          "word": "2D",
-          "result": "wrong"
-        },
-        {
-          "word": "3D",
-          "result": "no_answer"
-        },
-        {
-          "word": "4A",
-          "result": "wrong"
+          "guess": "HARRY"
         },
         {
           "word": "5D",
-          "result": "no_answer"
-        },
-        {
-          "word": "6A",
-          "result": "wrong"
+          "guess": "DEBT"
         },
         {
           "word": "7A",
+          "guess": "PRANAV"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "solved"
+        },
+        {
+          "word": "1D",
+          "result": "solved"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3D",
           "result": "no_answer"
+        },
+        {
+          "word": "4A",
+          "result": "solved"
+        },
+        {
+          "word": "5D",
+          "result": "solved"
+        },
+        {
+          "word": "6A",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
         }
       ]
     }

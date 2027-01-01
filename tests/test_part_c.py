@@ -1,4 +1,4 @@
-"""Tests for Part B (optional outcomes validation) and Part C (self-improving creator)."""
+"""Tests for Part B (optional outcomes validation) and Parts C/F (self-improving creator)."""
 
 from __future__ import annotations
 
@@ -42,11 +42,10 @@ def _make_day_and_cands(words: list[str], date: str = "2026-12-30") -> tuple[lis
 
 def test_check_puzzle_validates_outcomes_when_present_only() -> None:
     sample = json.loads(Path("sample_puzzle.json").read_text(encoding="utf-8"))
-    # Existing file without outcomes still validates cleanly.
     assert check_puzzle.check(sample) == []
 
     bad = json.loads(json.dumps(sample))
-    bad["plays"][0]["outcomes"] = [{"word": "1D", "result": "solved"}]  # missing 7 words
+    bad["plays"][0]["outcomes"] = [{"word": "1D", "result": "solved"}]
     errs = check_puzzle.check(bad)
     assert any("outcomes" in e for e in errs)
 
@@ -58,9 +57,9 @@ def test_creator_never_reuses_prior_answers(tmp_path: Path) -> None:
     history = [
         {
             "news_date": "2026-12-26",
-            "clue_variant": "role_context",
+            "clue_variant": "fact_action",
             "words": [{"answer": w, "clue": "Old clue.", "outcomes": {"sports_fan": "solved"}} for w in reusable],
-            "defective_answers": [],
+            "clue_defects": [],
             "banned_shapes": [],
         }
     ]
@@ -85,30 +84,17 @@ def test_creator_never_reuses_prior_answers(tmp_path: Path) -> None:
     assert chosen.isdisjoint(set(reusable))
 
 
-def test_creator_bans_all_declined_clue_shapes_and_weights_variants(tmp_path: Path) -> None:
+def test_forced_exploration_tries_all_three_before_exploiting(tmp_path: Path) -> None:
     declined_clue = "Vague opener referring to an item."
     declined_shape = clues.clue_shape(declined_clue)
-    history = [
+
+    p0 = creator.analyze_history([])
+    assert p0["selection_mode"] == "explore"
+    assert p0["selected_variant"] == "fact_action"
+
+    h1 = [
         {
             "news_date": "2026-12-26",
-            "clue_variant": "role_context",
-            "words": [
-                {
-                    "answer": "OLDWORD",
-                    "clue": declined_clue,
-                    "clue_variant": "role_context",
-                    "outcomes": {
-                        "sports_fan": "no_answer",
-                        "entertainment_fan": "no_answer",
-                        "current_affairs_fan": "no_answer",
-                    },
-                }
-            ],
-            "defective_answers": [],
-            "banned_shapes": [],
-        },
-        {
-            "news_date": "2026-12-27",
             "clue_variant": "fact_action",
             "words": [
                 {
@@ -122,19 +108,65 @@ def test_creator_bans_all_declined_clue_shapes_and_weights_variants(tmp_path: Pa
                     },
                 }
             ],
-            "defective_answers": [],
+            "clue_defects": [],
             "banned_shapes": [],
-        },
+        }
     ]
-    plan = creator.analyze_history(history)
-    assert declined_shape in plan["banned_shapes"]
-    assert plan["selected_variant"] == "fact_action"
-    # Relative weighting: best variant stays at 1.0 and strictly exceeds worse variant.
-    assert plan["variant_weights"]["fact_action"] == 1.0
-    assert plan["variant_weights"]["fact_action"] > plan["variant_weights"]["role_context"]
-    assert plan["variant_weights"]["role_context"] > 0.05
+    p1 = creator.analyze_history(h1)
+    assert p1["selection_mode"] == "explore"
+    assert p1["selected_variant"] == "role_context"
 
-    # write_clue rejects the banned clue shape on first attempt and retries.
+    h2 = h1 + [
+        {
+            "news_date": "2026-12-27",
+            "clue_variant": "role_context",
+            "words": [
+                {
+                    "answer": "OLDWORD",
+                    "clue": declined_clue,
+                    "clue_variant": "role_context",
+                    "outcomes": {
+                        "sports_fan": "no_answer",
+                        "entertainment_fan": "no_answer",
+                        "current_affairs_fan": "no_answer",
+                    },
+                }
+            ],
+            "clue_defects": [],
+            "banned_shapes": [],
+        }
+    ]
+    p2 = creator.analyze_history(h2)
+    assert p2["selection_mode"] == "explore"
+    assert p2["selected_variant"] == "number_detail"
+    assert declined_shape in p2["banned_shapes"]
+
+    h3 = h2 + [
+        {
+            "news_date": "2026-12-28",
+            "clue_variant": "number_detail",
+            "words": [
+                {
+                    "answer": "MIDWORD",
+                    "clue": "Figure cited in the second quarter report.",
+                    "clue_variant": "number_detail",
+                    "outcomes": {
+                        "sports_fan": "solved",
+                        "entertainment_fan": "wrong",
+                        "current_affairs_fan": "wrong",
+                    },
+                }
+            ],
+            "clue_defects": [],
+            "banned_shapes": [],
+        }
+    ]
+    p3 = creator.analyze_history(h3)
+    assert p3["selection_mode"] == "exploit"
+    assert p3["selected_variant"] == "fact_action"
+    assert p3["variant_weights"]["fact_action"] == 1.0
+    assert p3["variant_weights"]["fact_action"] > p3["variant_weights"]["role_context"] > 0.05
+
     calls = 0
 
     def fake_llm(_p: dict) -> str:
@@ -152,13 +184,13 @@ def test_creator_bans_all_declined_clue_shapes_and_weights_variants(tmp_path: Pa
         provider="groq",
         model="test-m",
         variant="fact_action",
-        banned_shapes=plan["banned_shapes"],
+        banned_shapes=p3["banned_shapes"],
     )
     assert calls == 2
     assert clues.clue_shape(got) != declined_shape
 
 
-def test_defective_answer_detected_and_excluded_and_log_generated(tmp_path: Path) -> None:
+def test_clue_defect_keeps_answer_in_pool_and_logs_word_clue_guess(tmp_path: Path) -> None:
     body = (
         "Hidden camera footage reportedly shows feed being sprayed across a track "
         "at the 1,100-acre Ashcombe Estate, on the Wiltshire-Dorset border, in December."
@@ -167,15 +199,17 @@ def test_defective_answer_detected_and_excluded_and_log_generated(tmp_path: Path
     assert creator.is_guess_closer_to_clue("ASHCOMBE", "ESTATE", clue, body) is True
     assert creator.is_guess_closer_to_clue("ZZZZ", "ESTATE", clue, body) is False
 
-    # Verify excluded when listed as defective in history.
-    words = ["ESTATE", "GOAL", "TEAM", "COACH", "RACE", "FILM", "STAGE", "VOTE", "SOLAR"]
+    # Answer flagged with a clue defect stays in the candidate pool (not excluded).
+    words = ["ESTATE", "GOAL", "TEAM", "COACH", "RACE", "FILM", "STAGE", "VOTE"]
     day, cands = _make_day_and_cands(words)
     history = [
         {
             "news_date": "2026-12-26",
-            "clue_variant": "role_context",
+            "clue_variant": "fact_action",
             "words": [],
-            "defective_answers": [{"answer": "ESTATE", "reason": "ASHCOMBE closer"}],
+            "clue_defects": [
+                {"word": "ESTATE", "clue": clue, "guess": "ASHCOMBE", "reason": "closer"}
+            ],
             "banned_shapes": [],
         }
     ]
@@ -196,31 +230,33 @@ def test_defective_answer_detected_and_excluded_and_log_generated(tmp_path: Path
         provider="groq",
         model="test-m",
     )
-    assert "ESTATE" not in {w["answer"] for w in puzzle["words"]}
+    assert "ESTATE" in {w["answer"] for w in puzzle["words"]}
 
-    # Verify improvement_log.py generates markdown from feedback JSON.
     fb_dir = tmp_path / "feedback"
     fb_dir.mkdir()
     (fb_dir / "2026-12-26.json").write_text(
         json.dumps(
             {
                 "news_date": "2026-12-26",
-                "clue_variant": "role_context",
+                "clue_variant": "fact_action",
+                "selection_mode": "explore",
                 "personas": {
                     "sports_fan": {"words_solved": 5},
                     "entertainment_fan": {"words_solved": 4},
                     "current_affairs_fan": {"words_solved": 3},
                 },
-                "words": [{"answer": "ESTATE"}],
-                "defective_answers": [{"answer": "ESTATE", "reason": "ASHCOMBE closer"}],
-                "banned_shapes": ["vague opener|short"],
-                "changes_applied": ["Baseline round (no history); selected 'role_context'"],
+                "words": [{"answer": "ESTATE", "outcomes": {"sports_fan": "wrong"}}],
+                "clue_defects": [
+                    {"word": "ESTATE", "clue": clue, "guess": "ASHCOMBE", "reason": "closer"}
+                ],
+                "banned_shapes": ["location of|mid"],
+                "changes_applied": ["Baseline"],
             }
         ),
         encoding="utf-8",
     )
     out_md = improvement_log.generate_log(fb_dir, tmp_path / "improvement_log.md")
     text = out_md.read_text(encoding="utf-8")
-    assert "| 2026-12-26 | `role_context` | 5/8 | 4/8 | 3/8 |" in text
-    assert "`ESTATE`" in text
-    assert "`vague opener|short`" in text
+    assert "| 2026-12-26 | `fact_action` | explore | 5/8 | 4/8 | 3/8 |" in text
+    assert "`ESTATE`" in text and "`ASHCOMBE`" in text
+    assert "Variant exploration summary" in text

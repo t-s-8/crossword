@@ -1,14 +1,15 @@
 {
   "news_date": "2026-12-28",
-  "clue_variant": "fact_action",
+  "clue_variant": "number_detail",
+  "selection_mode": "explore",
   "clue_variant_weights": {
-    "fact_action": 1.0,
-    "role_context": 0.852,
-    "number_detail": 0.852
+    "fact_action": 0.89,
+    "role_context": 1.0,
+    "number_detail": 0.707
   },
   "personas": {
     "sports_fan": {
-      "words_solved": 8,
+      "words_solved": 7,
       "gave_up": false
     },
     "entertainment_fan": {
@@ -25,8 +26,8 @@
       "id": "1A",
       "answer": "HISTORY",
       "topic": "sports",
-      "clue": "His near‑two‑hour marathon ensured his name would be listed among past landmark achievements.",
-      "clue_variant": "fact_action",
+      "clue": "The label given to the athlete’s under‑two‑hour marathon, despite finishing second by 11 seconds.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "wrong",
@@ -34,10 +35,10 @@
       },
       "wrong_guesses": {
         "entertainment_fan": [
-          "RUNNERU"
+          "SECONDS"
         ],
         "current_affairs_fan": [
-          "DIAMOND"
+          "SECONDS"
         ]
       }
     },
@@ -45,21 +46,25 @@
       "id": "2D",
       "answer": "SAWE",
       "topic": "sports",
-      "clue": "Kenyan who finished 11 seconds ahead of the sub‑two‑hour marathoner.",
-      "clue_variant": "fact_action",
+      "clue": "He won the London Marathon by 11 seconds ahead of the sub‑two‑hour runner.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
-        "entertainment_fan": "no_answer",
+        "entertainment_fan": "wrong",
         "current_affairs_fan": "no_answer"
       },
-      "wrong_guesses": {}
+      "wrong_guesses": {
+        "entertainment_fan": [
+          "STEE"
+        ]
+      }
     },
     {
       "id": "3D",
       "answer": "INDIAN",
       "topic": "other",
-      "clue": "Pertaining to the nation whose courts hold over 50 million pending cases.",
-      "clue_variant": "fact_action",
+      "clue": "The adjective describing the courts facing a 50‑million‑case backlog in the BBC report.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -71,8 +76,8 @@
       "id": "4D",
       "answer": "SECONDS",
       "topic": "sports",
-      "clue": "The time increment that measured the 11‑unit gap between the London Marathon winner and the runner‑up.",
-      "clue_variant": "fact_action",
+      "clue": "The margin by which Sabastian Sawe beat Yomif Kejelcha in the London Marathon.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -84,8 +89,8 @@
       "id": "5A",
       "answer": "METEOR",
       "topic": "other",
-      "clue": "Sand‑sized particles vaporise in Earth's atmosphere, producing brief streaks of light.",
-      "clue_variant": "fact_action",
+      "clue": "A bright fireball that vaporises a grain‑size particle in Earth's atmosphere at up to 70 km s⁻¹.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -97,10 +102,10 @@
       "id": "6D",
       "answer": "RAIL",
       "topic": "current_affairs",
-      "clue": "Network where passengers were urged not to travel on Sunday due to severe disruption.",
-      "clue_variant": "fact_action",
+      "clue": "The metal used for the tracks on the East Coast Mainline warned about on 27 December.",
+      "clue_variant": "number_detail",
       "outcomes": {
-        "sports_fan": "solved",
+        "sports_fan": "no_answer",
         "entertainment_fan": "solved",
         "current_affairs_fan": "solved"
       },
@@ -110,8 +115,8 @@
       "id": "7A",
       "answer": "NVIDIA",
       "topic": "current_affairs",
-      "clue": "Chipmaker whose GPUs were at the center of a Singapore corruption case involving illegal server transfers.",
-      "clue_variant": "fact_action",
+      "clue": "Chip maker whose processors were part of a 576‑server illegal transfer uncovered by Singapore authorities in 2024.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -123,8 +128,8 @@
       "id": "8A",
       "answer": "STORM",
       "topic": "other",
-      "clue": "Winds of up to 60 mph may topple power lines as the nor'easter sweeps the Atlantic coast.",
-      "clue_variant": "fact_action",
+      "clue": "Late Sunday, a weather system expected to bring up to 60 mph winds to the Atlantic coast from North Carolina to Maine.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -133,11 +138,22 @@
       "wrong_guesses": {}
     }
   ],
-  "defective_answers": [],
-  "banned_shapes": [],
+  "clue_defects": [
+    {
+      "word": "HISTORY",
+      "clue": "The label given to the athlete’s under‑two‑hour marathon, despite finishing second by 11 seconds.",
+      "guess": "SECONDS",
+      "persona": "entertainment_fan",
+      "reason": "wrong guess 'SECONDS' matched clue/article closer than 'HISTORY'"
+    }
+  ],
+  "banned_shapes": [
+    "the label|long"
+  ],
   "changes_applied": [
     "Excluded 16 previously used answer(s)",
-    "Excluded defective answer(s): NATIVE, STORE",
-    "Weighted clue variants {'fact_action': 1.0, 'role_context': 0.852, 'number_detail': 0.852}; selected 'fact_action'"
+    "Logged 2 clue defect(s) for rewrite (ALBUMS->DELUXE, NATIVE->BATTLE); kept answers in pool",
+    "Banned 3 clue shape(s) (concept a, deluxe musical, native american)",
+    "Forced exploration (3/3): trying 'number_detail' before exploiting"
   ]
 }

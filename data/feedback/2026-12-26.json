@@ -1,6 +1,7 @@
 {
   "news_date": "2026-12-26",
   "clue_variant": "fact_action",
+  "selection_mode": "explore",
   "clue_variant_weights": {
     "fact_action": 1.0,
     "role_context": 1.0,
@@ -8,7 +9,7 @@
   },
   "personas": {
     "sports_fan": {
-      "words_solved": 6,
+      "words_solved": 5,
       "gave_up": false
     },
     "entertainment_fan": {
@@ -16,7 +17,7 @@
       "gave_up": false
     },
     "current_affairs_fan": {
-      "words_solved": 6,
+      "words_solved": 4,
       "gave_up": false
     }
   },
@@ -30,11 +31,14 @@
       "outcomes": {
         "sports_fan": "wrong",
         "entertainment_fan": "no_answer",
-        "current_affairs_fan": "no_answer"
+        "current_affairs_fan": "wrong"
       },
       "wrong_guesses": {
         "sports_fan": [
-          "ROSEN"
+          "ROSEZ"
+        ],
+        "current_affairs_fan": [
+          "CJROO"
         ]
       }
     },
@@ -45,13 +49,13 @@
       "clue": "He answered phones at a customer‑service hub before composing music for Minecraft.",
       "clue_variant": "fact_action",
       "outcomes": {
-        "sports_fan": "no_answer",
+        "sports_fan": "wrong",
         "entertainment_fan": "solved",
-        "current_affairs_fan": "wrong"
+        "current_affairs_fan": "no_answer"
       },
       "wrong_guesses": {
-        "current_affairs_fan": [
-          "ROSENE"
+        "sports_fan": [
+          "CANEES"
         ]
       }
     },
@@ -62,7 +66,7 @@
       "clue": "Boxing Day promotions saw footfall drop 11% year on year, according to MRI data.",
       "clue_variant": "fact_action",
       "outcomes": {
-        "sports_fan": "solved",
+        "sports_fan": "no_answer",
         "entertainment_fan": "solved",
         "current_affairs_fan": "solved"
       },
@@ -116,9 +120,13 @@
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "no_answer",
-        "current_affairs_fan": "solved"
+        "current_affairs_fan": "wrong"
       },
-      "wrong_guesses": {}
+      "wrong_guesses": {
+        "current_affairs_fan": [
+          "VOCAL"
+        ]
+      }
     },
     {
       "id": "8A",
@@ -129,14 +137,14 @@
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
-        "current_affairs_fan": "solved"
+        "current_affairs_fan": "no_answer"
       },
       "wrong_guesses": {}
     }
   ],
-  "defective_answers": [],
+  "clue_defects": [],
   "banned_shapes": [],
   "changes_applied": [
-    "Baseline round (no history); selected 'fact_action'"
+    "Forced exploration (1/3): trying 'fact_action' before exploiting"
   ]
 }

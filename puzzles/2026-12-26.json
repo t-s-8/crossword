@@ -134,23 +134,23 @@
       "attempts": [
         {
           "word": "2D",
-          "guess": ""
+          "guess": "CANEES"
         },
         {
           "word": "5A",
           "guess": "NETFLIX"
         },
         {
-          "word": "2D",
-          "guess": ""
-        },
-        {
           "word": "3D",
-          "guess": "SALES"
+          "guess": ""
         },
         {
           "word": "4D",
           "guess": "BOXING"
+        },
+        {
+          "word": "3D",
+          "guess": ""
         },
         {
           "word": "6D",
@@ -166,11 +166,11 @@
         },
         {
           "word": "1A",
-          "guess": "ROSEN"
+          "guess": "ROSEZ"
         }
       ],
       "gave_up": false,
-      "words_solved": 6,
+      "words_solved": 5,
       "outcomes": [
         {
           "word": "1A",
@@ -178,11 +178,11 @@
         },
         {
           "word": "2D",
-          "result": "no_answer"
+          "result": "wrong"
         },
         {
           "word": "3D",
-          "result": "solved"
+          "result": "no_answer"
         },
         {
           "word": "4D",
@@ -296,11 +296,15 @@
       "attempts": [
         {
           "word": "2D",
-          "guess": "ROSENE"
+          "guess": ""
         },
         {
           "word": "5A",
           "guess": "NETFLIX"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         },
         {
           "word": "3D",
@@ -316,31 +320,31 @@
         },
         {
           "word": "7A",
-          "guess": "VOICE"
+          "guess": "VOCAL"
         },
         {
           "word": "8A",
-          "guess": "GERMAN"
+          "guess": ""
         },
         {
-          "word": "1A",
+          "word": "8A",
           "guess": ""
         },
         {
           "word": "1A",
-          "guess": ""
+          "guess": "CJROO"
         }
       ],
       "gave_up": false,
-      "words_solved": 6,
+      "words_solved": 4,
       "outcomes": [
         {
           "word": "1A",
-          "result": "no_answer"
+          "result": "wrong"
         },
         {
           "word": "2D",
-          "result": "wrong"
+          "result": "no_answer"
         },
         {
           "word": "3D",
@@ -360,11 +364,11 @@
         },
         {
           "word": "7A",
-          "result": "solved"
+          "result": "wrong"
         },
         {
           "word": "8A",
-          "result": "solved"
+          "result": "no_answer"
         }
       ]
     }

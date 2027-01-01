@@ -149,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
                 day,
                 clue_variant=plan["selected_variant"],
                 variant_weights=plan["variant_weights"],
+                selection_mode=plan["selection_mode"],
                 changes_applied=plan["changes"],
             )
             news.atomic_write_text(

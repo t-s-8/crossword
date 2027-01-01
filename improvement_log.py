@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import creator
 from news import atomic_write_text
 
 FEEDBACK_DIR = Path("data/feedback")
@@ -29,46 +30,75 @@ def generate_log(
         "",
         "Generated automatically by `uv run python improvement_log.py` from `data/feedback/*.json`.",
         "",
-        "| Date | Clue variant | sports_fan | entertainment_fan | current_affairs_fan | Changes applied from prior rounds |",
-        "|---|---|---:|---:|---:|---|",
+        "| Date | Clue variant | Mode | sports_fan | entertainment_fan | current_affairs_fan | Changes applied from prior rounds |",
+        "|---|---|---|---:|---:|---:|---|",
     ]
 
     all_used: set[str] = set()
-    all_defective: list[str] = []
+    all_defects: list[str] = []
     all_banned: set[str] = set()
 
     for entry in entries:
         news_date = str(entry.get("news_date") or "")
         variant = str(entry.get("clue_variant") or "")
+        mode = str(entry.get("selection_mode") or "explore")
         personas = entry.get("personas") or {}
         sf = personas.get("sports_fan", {}).get("words_solved", 0)
         ef = personas.get("entertainment_fan", {}).get("words_solved", 0)
         cf = personas.get("current_affairs_fan", {}).get("words_solved", 0)
         changes = "; ".join(entry.get("changes_applied") or ["none"])
         lines.append(
-            f"| {news_date} | `{variant}` | {sf}/8 | {ef}/8 | {cf}/8 | {changes} |"
+            f"| {news_date} | `{variant}` | {mode} | {sf}/8 | {ef}/8 | {cf}/8 | {changes} |"
         )
         for w in entry.get("words") or []:
             all_used.add(str(w.get("answer") or "").upper())
-        for d in entry.get("defective_answers") or []:
+        for d in entry.get("clue_defects") or []:
             if isinstance(d, dict):
-                all_defective.append(f"`{d.get('answer')}` ({d.get('reason')})")
-            else:
-                all_defective.append(f"`{d}`")
+                all_defects.append(
+                    f"`{d.get('word')}`: clue {d.get('clue')!r} drew wrong guess `{d.get('guess')}`"
+                )
         for s in entry.get("banned_shapes") or []:
             all_banned.add(str(s))
+
+    summary_plan = creator.analyze_history(entries)
+    stats = summary_plan["variant_stats"]
 
     lines.extend(
         [
             "",
+            "## Variant exploration summary",
+            "",
+            "| Variant | Rounds run | Solves / Attempts | Solve rate | All-3 declined | Relative weight |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for variant, st in stats.items():
+        rate = f"{100.0 * st['solves'] / st['total']:.1f}%" if st["total"] else "n/a"
+        lines.append(
+            f"| `{variant}` | {st['rounds']} | {st['solves']}/{st['total']} | {rate} | "
+            f"{st['all_declined']} | {st['weight']} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            f"Next selected variant: **`{summary_plan['selected_variant']}`** ({summary_plan['selection_mode']}).",
+            "",
             "## Cumulative feedback signals",
             "",
             f"- Unique answers used: **{len(all_used)}**",
-            f"- Defective answers flagged: {', '.join(all_defective) if all_defective else 'none'}",
-            f"- Banned clue shapes (all 3 personas declined): {', '.join(f'`{s}`' for s in sorted(all_banned)) if all_banned else 'none'}",
-            "",
+            "- Clue defects flagged (answers kept in pool, clue shape rewritten):",
         ]
     )
+    if all_defects:
+        for item in all_defects:
+            lines.append(f"  - {item}")
+    else:
+        lines.append("  - none")
+    lines.append(
+        f"- Banned clue shapes: {', '.join(f'`{s}`' for s in sorted(all_banned)) if all_banned else 'none'}"
+    )
+    lines.append("")
 
     atomic_write_text(out, "\n".join(lines))
     return out

@@ -1,22 +1,23 @@
 {
   "news_date": "2026-12-27",
-  "clue_variant": "fact_action",
+  "clue_variant": "role_context",
+  "selection_mode": "explore",
   "clue_variant_weights": {
     "fact_action": 1.0,
-    "role_context": 0.63,
-    "number_detail": 0.63
+    "role_context": 0.794,
+    "number_detail": 0.794
   },
   "personas": {
     "sports_fan": {
-      "words_solved": 1,
-      "gave_up": true
+      "words_solved": 6,
+      "gave_up": false
     },
     "entertainment_fan": {
-      "words_solved": 5,
+      "words_solved": 6,
       "gave_up": false
     },
     "current_affairs_fan": {
-      "words_solved": 4,
+      "words_solved": 5,
       "gave_up": false
     }
   },
@@ -25,23 +26,30 @@
       "id": "1D",
       "answer": "BOLIVIA",
       "topic": "other",
-      "clue": "Country where a heatwave in Tarija killed 13 people, according to its president.",
-      "clue_variant": "fact_action",
+      "clue": "South American nation where an El Niño‑linked heatwave killed 13 people, according to its president.",
+      "clue_variant": "role_context",
       "outcomes": {
-        "sports_fan": "no_answer",
-        "entertainment_fan": "solved",
-        "current_affairs_fan": "solved"
+        "sports_fan": "solved",
+        "entertainment_fan": "wrong",
+        "current_affairs_fan": "wrong"
       },
-      "wrong_guesses": {}
+      "wrong_guesses": {
+        "entertainment_fan": [
+          "ECUADOR"
+        ],
+        "current_affairs_fan": [
+          "ECUADOR"
+        ]
+      }
     },
     {
       "id": "2A",
       "answer": "PARIS",
       "topic": "current_affairs",
-      "clue": "The capital city where the historic BHV Marais department store closed its doors after 170 years.",
-      "clue_variant": "fact_action",
+      "clue": "City that hosted the BHV Marais department store which closed after 170 years.",
+      "clue_variant": "role_context",
       "outcomes": {
-        "sports_fan": "no_answer",
+        "sports_fan": "solved",
         "entertainment_fan": "solved",
         "current_affairs_fan": "solved"
       },
@@ -51,55 +59,46 @@
       "id": "3D",
       "answer": "STORE",
       "topic": "current_affairs",
-      "clue": "The BHV Marais will shut its doors permanently on Sunday after 170 years.",
-      "clue_variant": "fact_action",
+      "clue": "Type of business that shut its famous Paris BHV location after 170 years.",
+      "clue_variant": "role_context",
       "outcomes": {
-        "sports_fan": "no_answer",
-        "entertainment_fan": "wrong",
-        "current_affairs_fan": "wrong"
-      },
-      "wrong_guesses": {
-        "entertainment_fan": [
-          "MARAI"
-        ],
-        "current_affairs_fan": [
-          "PARIS"
-        ]
-      }
-    },
-    {
-      "id": "4A",
-      "answer": "ALBUMS",
-      "topic": "entertainment",
-      "clue": "Taylor Swift, Zara Larsson and the GTA 6 soundtrack each issued a deluxe version that sent their records back up the charts.",
-      "clue_variant": "fact_action",
-      "outcomes": {
-        "sports_fan": "no_answer",
+        "sports_fan": "solved",
         "entertainment_fan": "solved",
         "current_affairs_fan": "solved"
       },
       "wrong_guesses": {}
     },
     {
+      "id": "4A",
+      "answer": "ALBUMS",
+      "topic": "entertainment",
+      "clue": "Deluxe musical releases that can boost chart positions, as seen with Taylor Swift's 2025 follow‑up.",
+      "clue_variant": "role_context",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "current_affairs_fan": [
+          "DELUXE"
+        ]
+      }
+    },
+    {
       "id": "5A",
       "answer": "NATIVE",
       "topic": "sports",
-      "clue": "He became the first member of his tribe to earn an NCAA Division 1 basketball scholarship.",
-      "clue_variant": "fact_action",
+      "clue": "Concept: a person belonging to the Tulalip tribe highlighted as the first to earn an NCAA Division I basketball scholarship.",
+      "clue_variant": "role_context",
       "outcomes": {
         "sports_fan": "wrong",
-        "entertainment_fan": "wrong",
-        "current_affairs_fan": "wrong"
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
       },
       "wrong_guesses": {
         "sports_fan": [
           "BATTLE"
-        ],
-        "entertainment_fan": [
-          "NATION"
-        ],
-        "current_affairs_fan": [
-          "NATION"
         ]
       }
     },
@@ -107,10 +106,10 @@
       "id": "6D",
       "answer": "TRIBE",
       "topic": "sports",
-      "clue": "The Tulalip Native American Reservation is an autonomous area governed by local ___.",
-      "clue_variant": "fact_action",
+      "clue": "Native American group whose member became the first to earn an NCAA Division I basketball scholarship from the Tulalip reservation.",
+      "clue_variant": "role_context",
       "outcomes": {
-        "sports_fan": "solved",
+        "sports_fan": "no_answer",
         "entertainment_fan": "no_answer",
         "current_affairs_fan": "no_answer"
       },
@@ -120,50 +119,52 @@
       "id": "7A",
       "answer": "AMERICAN",
       "topic": "sports",
-      "clue": "He was the first member of his tribe to earn a Division I basketball scholarship, a first for a US native.",
-      "clue_variant": "fact_action",
+      "clue": "Nationality of the 9.6 million people who identified as Native in the 2020 US Census.",
+      "clue_variant": "role_context",
       "outcomes": {
-        "sports_fan": "no_answer",
+        "sports_fan": "solved",
         "entertainment_fan": "solved",
-        "current_affairs_fan": "wrong"
+        "current_affairs_fan": "solved"
       },
-      "wrong_guesses": {
-        "current_affairs_fan": [
-          "ATHLETES"
-        ]
-      }
+      "wrong_guesses": {}
     },
     {
       "id": "8A",
       "answer": "DELUXE",
       "topic": "entertainment",
-      "clue": "Label for a reissued album with added tracks, like Taylor Swift's 2025 follow‑up.",
-      "clue_variant": "fact_action",
+      "clue": "Type of album re‑release that saw the GTA 6 soundtrack gain 23 extra tracks, as noted in the BBC Newsbeat report.",
+      "clue_variant": "role_context",
       "outcomes": {
-        "sports_fan": "no_answer",
+        "sports_fan": "solved",
         "entertainment_fan": "solved",
         "current_affairs_fan": "solved"
       },
       "wrong_guesses": {}
     }
   ],
-  "defective_answers": [
+  "clue_defects": [
     {
-      "answer": "STORE",
-      "guess": "PARIS",
+      "word": "ALBUMS",
+      "clue": "Deluxe musical releases that can boost chart positions, as seen with Taylor Swift's 2025 follow‑up.",
+      "guess": "DELUXE",
       "persona": "current_affairs_fan",
-      "reason": "wrong guess 'PARIS' matched clue/article closer than 'STORE'"
+      "reason": "wrong guess 'DELUXE' matched clue/article closer than 'ALBUMS'"
     },
     {
-      "answer": "NATIVE",
+      "word": "NATIVE",
+      "clue": "Concept: a person belonging to the Tulalip tribe highlighted as the first to earn an NCAA Division I basketball scholarship.",
       "guess": "BATTLE",
       "persona": "sports_fan",
       "reason": "wrong guess 'BATTLE' matched clue/article closer than 'NATIVE'"
     }
   ],
-  "banned_shapes": [],
+  "banned_shapes": [
+    "deluxe musical|long",
+    "concept a|long",
+    "native american|long"
+  ],
   "changes_applied": [
     "Excluded 8 previously used answer(s)",
-    "Weighted clue variants {'fact_action': 1.0, 'role_context': 0.63, 'number_detail': 0.63}; selected 'fact_action'"
+    "Forced exploration (2/3): trying 'role_context' before exploiting"
   ]
 }

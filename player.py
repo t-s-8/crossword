@@ -1,4 +1,4 @@
-"""Real crossword player agent with strict redaction, beat boundaries, and outcomes."""
+"""Crossword player agent with redacted titles, beat-scoped bodies, and cross-beat answer redaction."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ PERSONA_BEATS = {
 }
 CACHE_DIR = Path("cache")
 MAX_COMPLETION_TOKENS = 1024
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 MAX_FORMAT_RETRIES = 2
 MAX_DECLINES_PER_PLAY = 2
 _SINGLE_TOKEN_RE = re.compile(r"^[A-Z]+$")
@@ -49,14 +49,19 @@ def _inflection_pattern(answer: str) -> re.Pattern[str]:
     )
 
 
-def redact_title(title: str, answers: list[str]) -> str:
-    """Redact answer tokens and obvious inflected forms from a title."""
-    redacted = title
+def redact_text(text: str, answers: list[str]) -> str:
+    """Redact answer tokens and obvious inflected forms from text."""
+    redacted = text
     for ans in sorted(set(answers), key=len, reverse=True):
         if not ans:
             continue
         redacted = _inflection_pattern(ans).sub("[REDACTED]", redacted)
     return redacted
+
+
+def redact_title(title: str, answers: list[str]) -> str:
+    """Redact answer tokens and obvious inflected forms from a title."""
+    return redact_text(title, answers)
 
 
 def build_redacted_puzzle(puzzle: dict, solved_ids: set[str]) -> dict:
@@ -117,16 +122,23 @@ def build_redacted_puzzle(puzzle: dict, solved_ids: set[str]) -> dict:
 
 
 def build_context(puzzle: dict, persona: str, day: list[dict]) -> str:
-    """Build the knowledge-bounded context block for a persona.
+    """Build the per-persona briefing.
 
-    Includes redacted titles for ALL articles cited by the puzzle, and full
-    body text ONLY for articles whose topic matches the persona's beat.
+    Titles are redacted for every article cited by the puzzle. Full bodies are
+    included only for articles matching the persona's beat, with any answers
+    belonging to other beats redacted from those bodies (own-beat answers remain
+    unredacted inside own-beat bodies).
     """
     if persona not in PERSONA_BEATS:
         raise ValueError(f"Unknown persona: {persona}")
     beat = PERSONA_BEATS[persona]
     articles_by_url = {str(a["url"]): a for a in day}
     all_answers = [str(w["answer"]) for w in puzzle["words"]]
+    cross_beat_answers = [
+        str(w["answer"])
+        for w in puzzle["words"]
+        if str(w.get("topic") or "other") != beat
+    ]
 
     blocks: list[str] = []
     seen_urls: set[str] = set()
@@ -146,8 +158,9 @@ def build_context(puzzle: dict, persona: str, day: list[dict]) -> str:
         )
         safe_title = redact_title(raw_title, all_answers)
         if topic == beat and article is not None:
-            body = str(article.get("body") or "")
-            blocks.append(f"[{topic}] TITLE: {safe_title}\nBODY: {body}")
+            raw_body = str(article.get("body") or "")
+            safe_body = redact_text(raw_body, cross_beat_answers)
+            blocks.append(f"[{topic}] TITLE: {safe_title}\nBODY: {safe_body}")
         else:
             blocks.append(f"[{topic}] TITLE: {safe_title}")
 

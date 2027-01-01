@@ -1,22 +1,23 @@
 {
   "news_date": "2026-12-30",
-  "clue_variant": "fact_action",
+  "clue_variant": "number_detail",
+  "selection_mode": "exploit",
   "clue_variant_weights": {
-    "fact_action": 1.0,
-    "role_context": 0.922,
-    "number_detail": 0.922
+    "fact_action": 0.664,
+    "role_context": 0.746,
+    "number_detail": 1.0
   },
   "personas": {
     "sports_fan": {
-      "words_solved": 8,
+      "words_solved": 7,
       "gave_up": false
     },
     "entertainment_fan": {
-      "words_solved": 8,
+      "words_solved": 7,
       "gave_up": false
     },
     "current_affairs_fan": {
-      "words_solved": 5,
+      "words_solved": 8,
       "gave_up": false
     }
   },
@@ -25,25 +26,8 @@
       "id": "1D",
       "answer": "COAST",
       "topic": "other",
-      "clue": "This part of a shoreline was hit by a nor'easter that left up to 600,000 customers without power.",
-      "clue_variant": "fact_action",
-      "outcomes": {
-        "sports_fan": "solved",
-        "entertainment_fan": "solved",
-        "current_affairs_fan": "wrong"
-      },
-      "wrong_guesses": {
-        "current_affairs_fan": [
-          "BEACH"
-        ]
-      }
-    },
-    {
-      "id": "2D",
-      "answer": "GOOGLE",
-      "topic": "current_affairs",
-      "clue": "Company that said its Gemini AI code was stolen over Christmas.",
-      "clue_variant": "fact_action",
+      "clue": "The story says the storm hit the U.S. East ___.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -52,15 +36,28 @@
       "wrong_guesses": {}
     },
     {
+      "id": "2D",
+      "answer": "GOOGLE",
+      "topic": "current_affairs",
+      "clue": "Company that said its Gemini AI code was stolen over Christmas",
+      "clue_variant": "number_detail",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "no_answer",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
       "id": "3A",
       "answer": "CHINA",
       "topic": "entertainment",
-      "clue": "Nation where the Dune: Part Three premiere was cancelled despite the film’s scheduled release.",
-      "clue_variant": "fact_action",
+      "clue": "The country that kept Dune: Part Three on its Dec 31 cinema schedule after scrapping the Dec 21 premiere.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
-        "current_affairs_fan": "no_answer"
+        "current_affairs_fan": "solved"
       },
       "wrong_guesses": {}
     },
@@ -68,8 +65,8 @@
       "id": "4D",
       "answer": "INDIA",
       "topic": "current_affairs",
-      "clue": "Country where the Tata and TVS conglomerates clashed in high‑profile boardroom battles in 2026.",
-      "clue_variant": "fact_action",
+      "clue": "Nation where the Tata and TVS conglomerates faced public boardroom disputes in 2026.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -81,25 +78,21 @@
       "id": "5A",
       "answer": "ROOT",
       "topic": "sports",
-      "clue": "England's all‑time leading run‑scorer discussed a possible promotion in the batting order.",
-      "clue_variant": "fact_action",
+      "clue": "England's all‑time leading run‑scorer, whose 36th birthday falls on a Wednesday, is being considered for a batting‑order shift.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
-        "current_affairs_fan": "wrong"
+        "current_affairs_fan": "solved"
       },
-      "wrong_guesses": {
-        "current_affairs_fan": [
-          "JOOT"
-        ]
-      }
+      "wrong_guesses": {}
     },
     {
       "id": "6A",
       "answer": "GUCCI",
       "topic": "entertainment",
-      "clue": "Luxury fashion label whose owner Kering's chief apologized for saying its top spenders are milked like cows.",
-      "clue_variant": "fact_action",
+      "clue": "Luxury label whose Kering chief apologized on Dec 4 for comparing its high‑spending clients to cows.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -111,8 +104,8 @@
       "id": "7D",
       "answer": "CUBA",
       "topic": "current_affairs",
-      "clue": "Nation whose leader declared it would not kneel before the empire after a U.S. strike on a Havana shipyard.",
-      "clue_variant": "fact_action",
+      "clue": "Island nation whose leader declared it would not kneel before the empire after a U.S. shipyard strike.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -124,8 +117,8 @@
       "id": "8A",
       "answer": "BANKSY",
       "topic": "entertainment",
-      "clue": "He sprayed ten pieces on the East Anglian coast during a 2018 “Great British Spraycation” tour.",
-      "clue_variant": "fact_action",
+      "clue": "Anonymous street artist who launched his Great British Spraycation along the Norfolk and Suffolk coast five years ago.",
+      "clue_variant": "number_detail",
       "outcomes": {
         "sports_fan": "solved",
         "entertainment_fan": "solved",
@@ -134,11 +127,12 @@
       "wrong_guesses": {}
     }
   ],
-  "defective_answers": [],
+  "clue_defects": [],
   "banned_shapes": [],
   "changes_applied": [
     "Excluded 32 previously used answer(s)",
-    "Excluded defective answer(s): NATIVE, STORE",
-    "Weighted clue variants {'fact_action': 1.0, 'role_context': 0.922, 'number_detail': 0.922}; selected 'fact_action'"
+    "Logged 3 clue defect(s) for rewrite (ALBUMS->DELUXE, NATIVE->BATTLE, HISTORY->SECONDS); kept answers in pool",
+    "Banned 4 clue shape(s) (concept a, deluxe musical, native american, the label)",
+    "Exploiting 'number_detail' (40/48, 83.3% solve rate, weights {'fact_action': 0.664, 'role_context': 0.746, 'number_detail': 1.0}) after exploring all 3 variants"
   ]
 }
