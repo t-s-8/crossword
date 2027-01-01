@@ -1,0 +1,25 @@
+{
+  "key": {
+    "answer": "METEOR",
+    "article_url": "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo?at_medium=RSS&at_campaign=rss",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "variant": "number_detail"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the exact answer word itself (not a related person, country, or place). Anchor the clue on a specific figure, timing, or turning point from the article that uniquely points to the answer itself (not a related person or location). Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations. Avoid clue openings that players previously declined: 'concept a', 'german dubbing', 'he produced', 'nationality of', 'native american', 'south american', 'subtitle of', 'type of'."
+      },
+      {
+        "role": "user",
+        "content": "Answer: METEOR\nHeadline: 'Fireball' meteor shower to end the year and start 2027\nArticle: BySabitha Prasher, BBC Weather and Elizabeth Rizzini, Lead Weather Presenter\n\nSky watchers can expect a dazzling start to the new year as the Quadrantid meteor shower peaks between 3 and 4 January.\n\nThis is one of the strongest annual meteor showers, with peak rates near 120 meteors per hour.\n\nThe shooting stars are known for their bright fireball meteors which have a blue or yellow-white tinge with fine trails.\n\nFireballs are larger explosions of light and colour that can last longer than an average meteor streak.\n\nThe peak usually lasts just a few hours, so timing and clear skies are important.\n\nWhat are the Quadrantids?\n\nThe Quadrantids originate from the dust left behind by an asteroid called 2003 EH1 which orbits the Sun once every 5.5 years.\n\nMeteor showers occur when this dust passes through Earth's atmosphere at speeds of up to 70km(43 miles) per second. The tiny particles - roughly the size of a grain of sand - vaporise creating visible streaks of light.\n\nThe Quarantids are named after the former constellation Quadrans Muralis, which was discovered in 1795 by a French astronomer.\n\nThey were not included in the list of recognised modern constellations by the International Astronomical Union in 1922 and have since been considered as part of the constellation of Boötes.\n\nTo find Boötes, follow the curved handle of the Plough until you reach Arcturus, a bright orange star at its base.\n\nThe best way to observe any meteor shower is to move away from any light pollution especially in urban areas.\n\nSit in a garden chair or recline in a sun lounger between midnight and the \n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "A bright fireball that vaporises a grain‑size particle in Earth's atmosphere at up to 70 km s⁻¹."
+}

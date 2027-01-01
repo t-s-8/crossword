@@ -1,0 +1,144 @@
+{
+  "news_date": "2026-12-30",
+  "clue_variant": "fact_action",
+  "clue_variant_weights": {
+    "fact_action": 1.0,
+    "role_context": 0.922,
+    "number_detail": 0.922
+  },
+  "personas": {
+    "sports_fan": {
+      "words_solved": 8,
+      "gave_up": false
+    },
+    "entertainment_fan": {
+      "words_solved": 8,
+      "gave_up": false
+    },
+    "current_affairs_fan": {
+      "words_solved": 5,
+      "gave_up": false
+    }
+  },
+  "words": [
+    {
+      "id": "1D",
+      "answer": "COAST",
+      "topic": "other",
+      "clue": "This part of a shoreline was hit by a nor'easter that left up to 600,000 customers without power.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "current_affairs_fan": [
+          "BEACH"
+        ]
+      }
+    },
+    {
+      "id": "2D",
+      "answer": "GOOGLE",
+      "topic": "current_affairs",
+      "clue": "Company that said its Gemini AI code was stolen over Christmas.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "3A",
+      "answer": "CHINA",
+      "topic": "entertainment",
+      "clue": "Nation where the Dune: Part Three premiere was cancelled despite the film’s scheduled release.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "no_answer"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "4D",
+      "answer": "INDIA",
+      "topic": "current_affairs",
+      "clue": "Country where the Tata and TVS conglomerates clashed in high‑profile boardroom battles in 2026.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "5A",
+      "answer": "ROOT",
+      "topic": "sports",
+      "clue": "England's all‑time leading run‑scorer discussed a possible promotion in the batting order.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "current_affairs_fan": [
+          "JOOT"
+        ]
+      }
+    },
+    {
+      "id": "6A",
+      "answer": "GUCCI",
+      "topic": "entertainment",
+      "clue": "Luxury fashion label whose owner Kering's chief apologized for saying its top spenders are milked like cows.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "7D",
+      "answer": "CUBA",
+      "topic": "current_affairs",
+      "clue": "Nation whose leader declared it would not kneel before the empire after a U.S. strike on a Havana shipyard.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "8A",
+      "answer": "BANKSY",
+      "topic": "entertainment",
+      "clue": "He sprayed ten pieces on the East Anglian coast during a 2018 “Great British Spraycation” tour.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    }
+  ],
+  "defective_answers": [],
+  "banned_shapes": [],
+  "changes_applied": [
+    "Excluded 32 previously used answer(s)",
+    "Excluded defective answer(s): NATIVE, STORE",
+    "Weighted clue variants {'fact_action': 1.0, 'role_context': 0.922, 'number_detail': 0.922}; selected 'fact_action'"
+  ]
+}

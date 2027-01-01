@@ -1,4 +1,4 @@
-"""Run daily crossword generation, write puzzles/<news_date>.json atomically, then play."""
+"""Run daily crossword generation with feedback history, atomic writes, and real plays."""
 
 from __future__ import annotations
 
@@ -11,10 +11,13 @@ from pathlib import Path
 import check_puzzle
 import clues
 import creator
+import improvement_log
 import llm
 import news
 import player
 import terms
+
+FEEDBACK_DIR = Path("data/feedback")
 
 
 def _resolve_dates(rounds: int | None, dates_arg: str | None) -> list[str]:
@@ -32,6 +35,18 @@ def _resolve_dates(rounds: int | None, dates_arg: str | None) -> list[str]:
         (yesterday - timedelta(days=offset)).isoformat()
         for offset in range(count - 1, -1, -1)
     ]
+
+
+def _load_prior_feedback(feedback_dir: Path, before_date: str) -> list[dict]:
+    if not feedback_dir.exists():
+        return []
+    items = []
+    for path in sorted(feedback_dir.glob("*.json")):
+        entry = json.loads(path.read_text(encoding="utf-8"))
+        if str(entry.get("news_date") or "") < before_date:
+            items.append(entry)
+    items.sort(key=lambda e: str(e.get("news_date") or ""))
+    return items
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -55,6 +70,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Output directory for date-named puzzle JSON files.",
     )
     parser.add_argument(
+        "--feedback-dir",
+        type=str,
+        default=str(FEEDBACK_DIR),
+        help="Directory for per-round feedback JSON files.",
+    )
+    parser.add_argument(
         "--max-clue-calls",
         type=int,
         default=80,
@@ -76,6 +97,9 @@ def main(argv: list[str] | None = None) -> int:
     dates = _resolve_dates(args.rounds, args.dates)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    fb_dir = Path(args.feedback_dir)
+    fb_dir.mkdir(parents=True, exist_ok=True)
+
     clue_budget = clues.ClueCallBudget(args.max_clue_calls)
     player_budget = clues.ClueCallBudget(args.max_player_calls)
     player_provider, player_model = llm.resolve_provider_and_model("player")
@@ -84,15 +108,19 @@ def main(argv: list[str] | None = None) -> int:
     for news_date in dates:
         out_path = out_dir / f"{news_date}.json"
         try:
+            history = _load_prior_feedback(fb_dir, news_date)
+            plan = creator.analyze_history(history)
             day = news.fetch_day(news_date)
             candidates = terms.extract_candidates(day)
             print(
-                f"{news_date}: {len(day)} articles, {len(candidates)} candidates"
+                f"{news_date}: {len(day)} articles, {len(candidates)} candidates, "
+                f"variant={plan['selected_variant']}"
             )
             puzzle = creator.write_puzzle(
                 news_date,
                 day=day,
                 candidates=candidates,
+                history=history,
                 puzzle_id=news_date,
                 budget=clue_budget,
             )
@@ -115,8 +143,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"FAIL {news_date}: {errors}", file=sys.stderr)
                 return 1
             news.atomic_write_text(out_path, json.dumps(puzzle, indent=2) + "\n")
+
+            fb = creator.build_feedback(
+                puzzle,
+                day,
+                clue_variant=plan["selected_variant"],
+                variant_weights=plan["variant_weights"],
+                changes_applied=plan["changes"],
+            )
+            news.atomic_write_text(
+                fb_dir / f"{news_date}.json",
+                json.dumps(fb, indent=2, ensure_ascii=False) + "\n",
+            )
+
             summary = ", ".join(
-                f"{p['persona']}={p['words_solved']}{'(G)' if p['gave_up'] else ''}"
+                f"{p['persona']}={p['words_solved']}/8{'(G)' if p['gave_up'] else ''}"
                 for p in puzzle["plays"]
             )
             print(f"  plays: {summary}")
@@ -124,6 +165,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR {news_date}: {exc}", file=sys.stderr)
             return 1
 
+    log_path = improvement_log.generate_log(fb_dir)
+    print(f"Updated {log_path}")
     print(f"Clue calls used: {clue_budget.used}/{clue_budget.limit}")
     print(f"Player calls used: {player_budget.used}/{player_budget.limit}")
     return 0

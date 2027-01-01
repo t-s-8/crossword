@@ -1,4 +1,4 @@
-"""Tests for Gate 3: real player redaction, knowledge boundaries, loop, and caching."""
+"""Tests for Gate 3 & Part A/B: redaction, title leak fix, selection, NO_ANSWER, parsing, outcomes."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import pytest
 
 import check_puzzle
 import clues
+import llm as llm_client
 import player
 
 
@@ -23,7 +24,7 @@ def _sample_and_day() -> tuple[dict, list[dict]]:
         seen.add(url)
         day.append(
             {
-                "title": w["source"]["title"],
+                "title": f"{w['answer'].title()}s and {w['source']['title']}",
                 "url": url,
                 "published_date": w["source"]["published_date"],
                 "source_feed": "https://feeds.example.com/test",
@@ -34,17 +35,27 @@ def _sample_and_day() -> tuple[dict, list[dict]]:
     return puzzle, day
 
 
-def test_knowledge_boundary_excludes_out_of_beat_bodies() -> None:
+def test_knowledge_boundary_redacts_all_titles_and_excludes_out_of_beat_bodies() -> None:
     puzzle, day = _sample_and_day()
     for persona, beat in player.PERSONA_BEATS.items():
         ctx = player.build_context(puzzle, persona, day)
         for article in day:
-            assert article["title"] in ctx
+            assert "[REDACTED]" in ctx
             if article["topic"] == beat:
                 assert article["body"] in ctx
             else:
                 assert article["body"] not in ctx
                 assert f"SECRET_BODY_{article['topic'].upper()}" not in ctx
+                # Out-of-beat title is present in redacted form, never raw answer-leaking title.
+                assert f"[{article['topic']}] TITLE:" in ctx
+                assert article["title"] not in ctx
+
+
+def test_redact_title_removes_answer_and_inflections() -> None:
+    assert "[REDACTED]" in player.redact_title("German voice actors protest", ["GERMAN"])
+    assert "German" not in player.redact_title("German voice actors protest", ["GERMAN"])
+    assert "historical" not in player.redact_title("A historical moment", ["HISTORY"]).lower()
+    assert "estates" not in player.redact_title("Shooting estates inspected", ["ESTATE"]).lower()
 
 
 def test_redacted_view_never_exposes_answers() -> None:
@@ -56,81 +67,66 @@ def test_redacted_view_never_exposes_answers() -> None:
         assert set(entry["pattern"]) == {"_"}
     assert not any("A" <= ch <= "Z" for row in redacted_empty["grid"] for ch in row)
 
-    # Solving 3A ("ALBUM") reveals only ALBUM's cells and its crossings on 1D, 4D, 5D.
     redacted_after = player.build_redacted_puzzle(puzzle, {"3A"})
     assert all("answer" not in entry for entry in redacted_after["words"])
     by_id = {e["id"]: e for e in redacted_after["words"]}
     assert "3A" not in by_id
-    assert by_id["1D"]["pattern"] == "__A____"  # TRAILER intersects ALBUM at row 3
-    assert by_id["4D"]["pattern"] == "B_____"  # BUDGET starts with ALBUM's B
-    assert by_id["5D"]["pattern"] == "M____"  # MEDAL starts with ALBUM's M
+    assert by_id["1D"]["pattern"] == "__A____"
+    assert by_id["4D"]["pattern"] == "B_____"
+    assert by_id["5D"]["pattern"] == "M____"
     assert by_id["2D"]["pattern"] == "______"
 
 
-def test_play_loop_correct_resets_streak_wrong_gives_up_and_skip_omits_attempt(
-    tmp_path: Path,
-) -> None:
+def test_selection_rule_picks_most_crossed_word_first(tmp_path: Path) -> None:
     puzzle, day = _sample_and_day()
-    by_id = {w["id"]: w for w in puzzle["words"]}
-    answers_given = []
+    shared = player._shared_letter_counts(puzzle)
+    max_cross = max(shared.values())
+    most_crossed_ids = [w["id"] for w in puzzle["words"] if shared[w["id"]] == max_cross]
+    seen_must_guess: list[bool] = []
 
-    def scripted_llm(payload: dict) -> str:
-        prompt = payload["messages"][1]["content"]
-        # Identify word by its clue text.
-        matched = next(w for w in puzzle["words"] if f"Clue: {w['clue']}" in prompt)
-        answers_given.append((matched["id"], prompt))
-        if matched["id"] == "1D":
-            return "NO_ANSWER"
-        if len([a for a in answers_given if a[0] != "1D"]) == 1:
-            return matched["answer"]  # 1st attempt correct
-        if matched["id"] in ("4D", "5D") and "B_____" in prompt:
-            return "WRONGX"
-        return "BADGUESS"
+    def always_decline(payload: dict) -> str:
+        prompt = payload["messages"][0]["content"]
+        seen_must_guess.append("MUST reply with your best single uppercase" in prompt)
+        return "NO_ANSWER"
 
     res = player.play(
         puzzle,
         "sports_fan",
         day,
-        llm=scripted_llm,
+        llm=always_decline,
         cache_dir=tmp_path,
+        provider="groq",
         model="test-m",
     )
-    # 1D was skipped and never recorded.
-    assert all(a["word"] != "1D" for a in res["attempts"])
-    # 1st real attempt correct, then 3 consecutive misses -> gave_up True, solved 1.
-    assert res["words_solved"] == 1
+    # First picked word must be the MOST-crossed word (3A "ALBUM", 3 crossings in sample_puzzle.json).
+    assert res["attempts"][0]["word"] == most_crossed_ids[0]
+    # After 2 declines, the 3rd attempt switches to must_guess=True.
+    assert seen_must_guess[:2] == [False, False]
+    assert seen_must_guess[2] is True
+    # All-decline play still hits sports_fan's limit (3) with gave_up=True.
+    assert len(res["attempts"]) == check_puzzle.LIMIT["sports_fan"]
+    assert all(a["guess"] == "" for a in res["attempts"])
     assert res["gave_up"] is True
-    assert len(res["attempts"]) == 4
-    first_word = res["attempts"][0]["word"]
-    assert res["attempts"][0]["guess"] == by_id[first_word]["answer"]
-    # Confirm puzzle passes checker when all 3 personas have scripted valid plays.
-    puzzle["plays"] = [
-        res,
-        player.play(puzzle, "entertainment_fan", day, llm=lambda _p: "NO_ANSWER", cache_dir=tmp_path, model="test-m"),
-        player.play(puzzle, "current_affairs_fan", day, llm=lambda _p: "NO_ANSWER", cache_dir=tmp_path, model="test-m"),
-    ]
-    assert check_puzzle.check(puzzle) == []
+    assert res["words_solved"] == 0
+    assert res["provider"] == "groq"
+    assert res["model"] == "test-m"
+    assert len(res["outcomes"]) == 8
+    assert all(o["result"] == "no_answer" for o in res["outcomes"])
 
 
-def test_correct_guess_resets_miss_streak_and_fills_crossing_pattern(
-    tmp_path: Path,
-) -> None:
+def test_no_answer_costs_streak_and_allows_one_retry(tmp_path: Path) -> None:
     puzzle, day = _sample_and_day()
-    seen_patterns: dict[str, str] = {}
-    calls = 0
+    by_id = {w["id"]: w for w in puzzle["words"]}
+    seen_counts: dict[str, int] = {}
 
     def scripted_llm(payload: dict) -> str:
-        nonlocal calls
-        calls += 1
         prompt = payload["messages"][1]["content"]
         matched = next(w for w in puzzle["words"] if f"Clue: {w['clue']}" in prompt)
-        for line in prompt.splitlines():
-            if line.startswith("Pattern: "):
-                seen_patterns[matched["id"]] = line.split()[1]
-        # Miss twice on 1D and 2D (fewest crossings, earliest order), then solve 4D ("BUDGET")
-        # to reset the streak and fill crossing letters into 3A ("ALBUM").
-        if matched["id"] in ("1D", "2D"):
-            return "WRONGG"
+        wid = matched["id"]
+        seen_counts[wid] = seen_counts.get(wid, 0) + 1
+        # Decline 3A on first try; solve it on its one allowed retry!
+        if wid == "3A" and seen_counts[wid] == 1:
+            return "NO_ANSWER"
         return matched["answer"]
 
     res = player.play(
@@ -139,15 +135,91 @@ def test_correct_guess_resets_miss_streak_and_fills_crossing_pattern(
         day,
         llm=scripted_llm,
         cache_dir=tmp_path,
+        provider="groq",
+        model="test-m",
+    )
+    assert seen_counts["3A"] == 2
+    assert res["words_solved"] == 8
+    assert res["gave_up"] is False
+    assert res["attempts"][0] == {"word": "3A", "guess": ""}
+    assert any(a == {"word": "3A", "guess": by_id["3A"]["answer"]} for a in res["attempts"])
+    assert all(o["result"] == "solved" for o in res["outcomes"])
+
+
+def test_parse_guess_rejects_bad_length_and_pattern_contradiction_with_two_retries(
+    tmp_path: Path,
+) -> None:
+    assert player._parse_guess("CAT", "____") == ("invalid", None)
+    assert player._parse_guess("CART", "B___") == ("invalid", None)
+    assert player._parse_guess("BARK", "B___") == ("guess", "BARK")
+    assert player._parse_guess("NO_ANSWER", "B___") == ("no_answer", None)
+
+    puzzle, day = _sample_and_day()
+    calls_for_3a = 0
+
+    def bad_then_good_llm(payload: dict) -> str:
+        nonlocal calls_for_3a
+        prompt = payload["messages"][1]["content"]
+        matched = next(w for w in puzzle["words"] if f"Clue: {w['clue']}" in prompt)
+        if matched["id"] == "3A":
+            calls_for_3a += 1
+            if calls_for_3a == 1:
+                return "TOOLONGWORD"
+            if calls_for_3a == 2:
+                return "ZZZZ"  # wrong length (4 != 5)
+            return "ALBUM"  # succeeds on 2nd retry (3rd call)
+        return matched["answer"]
+
+    res = player.play(
+        puzzle,
+        "sports_fan",
+        day,
+        llm=bad_then_good_llm,
+        cache_dir=tmp_path,
+        provider="groq",
+        model="test-m",
+    )
+    assert calls_for_3a == 3
+    assert res["words_solved"] == 8
+    assert res["gave_up"] is False
+
+
+def test_correct_guess_resets_miss_streak_and_fills_crossing_pattern(
+    tmp_path: Path,
+) -> None:
+    puzzle, day = _sample_and_day()
+    seen_patterns: dict[str, str] = {}
+    first_two: list[str] = []
+
+    def scripted_llm(payload: dict) -> str:
+        prompt = payload["messages"][1]["content"]
+        matched = next(w for w in puzzle["words"] if f"Clue: {w['clue']}" in prompt)
+        wid = matched["id"]
+        for line in prompt.splitlines():
+            if line.startswith("Pattern: "):
+                seen_patterns[wid] = line.split()[1]
+        # Miss the first two words picked (most-crossed first: 3A then 7A), then solve
+        # the remaining words to reset the streak without giving up.
+        if len(first_two) < 2 and wid not in first_two:
+            first_two.append(wid)
+            return "WRONG" if len(matched["answer"]) == 5 else "WRONGG"
+        return matched["answer"]
+
+    res = player.play(
+        puzzle,
+        "sports_fan",
+        day,
+        llm=scripted_llm,
+        cache_dir=tmp_path,
+        provider="groq",
         model="test-m",
     )
     assert res["gave_up"] is False
     assert res["words_solved"] == 6
-    assert "B" in seen_patterns["3A"]
-    assert res["attempts"][0]["word"] == "1D"
-    assert res["attempts"][1]["word"] == "2D"
-    assert res["attempts"][2]["word"] == "4D"
-    assert res["attempts"][2]["guess"] == "BUDGET"
+    assert any(ch != "_" for p in seen_patterns.values() for ch in p)
+    by_o = {o["word"]: o["result"] for o in res["outcomes"]}
+    assert sum(1 for v in by_o.values() if v == "solved") == 6
+    assert sum(1 for v in by_o.values() if v == "wrong") == 2
 
 
 def test_player_determinism_and_cache_reuse(tmp_path: Path) -> None:
@@ -162,14 +234,22 @@ def test_player_determinism_and_cache_reuse(tmp_path: Path) -> None:
         return matched["answer"] if matched["topic"] == "sports" else "NO_ANSWER"
 
     first = player.play(
-        puzzle, "sports_fan", day, llm=fake_llm, cache_dir=tmp_path, model="test-m"
+        puzzle, "sports_fan", day, llm=fake_llm, cache_dir=tmp_path, provider="groq", model="test-m"
     )
     calls_after_first = llm_calls
     second = player.play(
-        puzzle, "sports_fan", day, llm=fake_llm, cache_dir=tmp_path, model="test-m"
+        puzzle, "sports_fan", day, llm=fake_llm, cache_dir=tmp_path, provider="groq", model="test-m"
     )
     assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
     assert llm_calls == calls_after_first
+
+    # Validate outcomes with official checker when all three personas are present.
+    puzzle["plays"] = [
+        first,
+        player.play(puzzle, "entertainment_fan", day, llm=fake_llm, cache_dir=tmp_path, provider="groq", model="test-m"),
+        player.play(puzzle, "current_affairs_fan", day, llm=fake_llm, cache_dir=tmp_path, provider="groq", model="test-m"),
+    ]
+    assert check_puzzle.check(puzzle) == []
 
 
 def test_player_budget_fails_loudly(tmp_path: Path) -> None:
@@ -182,6 +262,7 @@ def test_player_budget_fails_loudly(tmp_path: Path) -> None:
             day,
             llm=lambda _p: "NO_ANSWER",
             cache_dir=tmp_path,
+            provider="groq",
             model="test-m",
             budget=budget,
         )
@@ -197,8 +278,6 @@ def test_player_uses_groq_player_model_env_and_fallback(
         seen_models.append(payload["model"])
         return "NO_ANSWER"
 
-    import llm as llm_client
-
     monkeypatch.setattr(llm_client, "load_dotenv", lambda *_a, **_kw: None)
     monkeypatch.setenv("LLM_PROVIDER_CLUES", "groq")
     monkeypatch.delenv("LLM_PROVIDER_PLAYER", raising=False)
@@ -209,7 +288,6 @@ def test_player_uses_groq_player_model_env_and_fallback(
     player.play(puzzle, "sports_fan", day, llm=fake_llm, cache_dir=tmp_path)
     assert seen_models and all(m == "player-model-b" for m in seen_models)
 
-    # Unset GROQ_PLAYER_MODEL falls back to GROQ_MODEL and uses a separate cache entry.
     seen_models.clear()
     monkeypatch.delenv("GROQ_PLAYER_MODEL", raising=False)
     player.play(puzzle, "sports_fan", day, llm=fake_llm, cache_dir=tmp_path)
@@ -219,8 +297,6 @@ def test_player_uses_groq_player_model_env_and_fallback(
 def test_provider_agnostic_client_and_cache_separation(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import llm as llm_client
-
     monkeypatch.setattr(llm_client, "load_dotenv", lambda *_a, **_kw: None)
     monkeypatch.setenv("LLM_PROVIDER_CLUES", "groq")
     monkeypatch.setenv("GROQ_MODEL", "clue-m")
@@ -229,7 +305,6 @@ def test_provider_agnostic_client_and_cache_separation(
     assert llm_client.resolve_provider_and_model("clues") == ("groq", "clue-m")
     assert llm_client.resolve_provider_and_model("player") == ("google", "gemini-test-model")
 
-    # Mock Google REST call and verify systemInstruction + x-goog-api-key + thought filtering.
     monkeypatch.setenv("GEMINI_API_KEY", "fake-test-key")
     captured: dict = {}
 
@@ -275,7 +350,6 @@ def test_provider_agnostic_client_and_cache_separation(
     assert captured["headers"]["x-goog-api-key"] == "fake-test-key"
     assert captured["json"]["systemInstruction"]["parts"] == [{"text": "sys"}]
 
-    # Same model name on groq vs google produces distinct cache keys.
     puzzle, day = _sample_and_day()
     calls: list[str] = []
 

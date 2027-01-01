@@ -19,7 +19,7 @@
       "row": 1,
       "col": 9,
       "answer": "COAST",
-      "clue": "Atlantic shoreline pummelled by a nor'easter that left up to 600,000 customers without power.",
+      "clue": "This part of a shoreline was hit by a nor'easter that left up to 600,000 customers without power.",
       "topic": "other",
       "source": {
         "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
@@ -47,7 +47,7 @@
       "row": 3,
       "col": 5,
       "answer": "CHINA",
-      "clue": "Country where the Dune: Part Three premiere was cancelled.",
+      "clue": "Nation where the Dune: Part Three premiere was cancelled despite the film\u2019s scheduled release.",
       "topic": "entertainment",
       "source": {
         "title": "New Dune film to be released in China despite cancellation of premiere",
@@ -61,7 +61,7 @@
       "row": 3,
       "col": 7,
       "answer": "INDIA",
-      "clue": "Country where Tata and TVS conglomerates are headquartered.",
+      "clue": "Country where the Tata and TVS conglomerates clashed in high\u2011profile boardroom battles in 2026.",
       "topic": "current_affairs",
       "source": {
         "title": "India's biggest corporate feuds that went public in 2026",
@@ -75,7 +75,7 @@
       "row": 4,
       "col": 1,
       "answer": "ROOT",
-      "clue": "England's all\u2011time leading run\u2011scorer, averaging 51.7 when batting at four.",
+      "clue": "England's all\u2011time leading run\u2011scorer discussed a possible promotion in the batting order.",
       "topic": "sports",
       "source": {
         "title": "England to discuss moving Root and Brook up order",
@@ -89,7 +89,7 @@
       "row": 6,
       "col": 3,
       "answer": "GUCCI",
-      "clue": "Luxury brand whose owner Kering\u2019s chief apologized for saying its top spenders are \u201cmilked like cows.\u201d",
+      "clue": "Luxury fashion label whose owner Kering's chief apologized for saying its top spenders are milked like cows.",
       "topic": "entertainment",
       "source": {
         "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
@@ -103,7 +103,7 @@
       "row": 6,
       "col": 5,
       "answer": "CUBA",
-      "clue": "Nation whose leader declared it will not kneel before the empire after a U.S. strike on a Havana shipyard.",
+      "clue": "Nation whose leader declared it would not kneel before the empire after a U.S. strike on a Havana shipyard.",
       "topic": "current_affairs",
       "source": {
         "title": "Cuba 'will not kneel before the empire', President D\u00edaz-Canel says",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 4,
       "answer": "BANKSY",
-      "clue": "Anonymous street artist who staged a \u201cGreat British Spraycation\u201d across Norfolk and Suffolk coasts five years ago.",
+      "clue": "He sprayed ten pieces on the East Anglian coast during a 2018 \u201cGreat British Spraycation\u201d tour.",
       "topic": "entertainment",
       "source": {
         "title": "Where are Banksy's Spraycation artworks five years on?",
@@ -129,34 +129,44 @@
   "plays": [
     {
       "persona": "sports_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
-        {
-          "word": "1D",
-          "guess": "COAST"
-        },
-        {
-          "word": "3A",
-          "guess": "CHINA"
-        },
-        {
-          "word": "4D",
-          "guess": "INDIA"
-        },
         {
           "word": "6A",
           "guess": "GUCCI"
         },
         {
           "word": "2D",
-          "guess": "GOOGLE"
+          "guess": ""
         },
         {
-          "word": "5A",
-          "guess": "ROOT"
+          "word": "4D",
+          "guess": ""
         },
         {
           "word": "7D",
           "guess": "CUBA"
+        },
+        {
+          "word": "2D",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "4D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "3A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "1D",
+          "guess": "COAST"
+        },
+        {
+          "word": "5A",
+          "guess": "ROOT"
         },
         {
           "word": "8A",
@@ -164,38 +174,74 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 8,
+      "outcomes": [
+        {
+          "word": "1D",
+          "result": "solved"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3A",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6A",
+          "result": "solved"
+        },
+        {
+          "word": "7D",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     },
     {
       "persona": "entertainment_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
+        {
+          "word": "6A",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "2D",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "4D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "3A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "7D",
+          "guess": "CUBA"
+        },
         {
           "word": "1D",
           "guess": "COAST"
         },
         {
-          "word": "3A",
-          "guess": "CHINA"
-        },
-        {
-          "word": "4D",
-          "guess": "INDIA"
-        },
-        {
-          "word": "6A",
-          "guess": "GUCCI"
-        },
-        {
-          "word": "2D",
-          "guess": "GOOGLE"
-        },
-        {
           "word": "5A",
           "guess": "ROOT"
-        },
-        {
-          "word": "7D",
-          "guess": "CUBA"
         },
         {
           "word": "8A",
@@ -203,22 +249,54 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 8,
+      "outcomes": [
+        {
+          "word": "1D",
+          "result": "solved"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3A",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6A",
+          "result": "solved"
+        },
+        {
+          "word": "7D",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     },
     {
       "persona": "current_affairs_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
         {
-          "word": "5A",
-          "guess": "ROOT"
+          "word": "6A",
+          "guess": "GUCCI"
         },
         {
           "word": "2D",
           "guess": "GOOGLE"
-        },
-        {
-          "word": "6A",
-          "guess": "GUCCI"
         },
         {
           "word": "4D",
@@ -226,19 +304,65 @@
         },
         {
           "word": "3A",
-          "guess": "CHINA"
+          "guess": ""
         },
         {
           "word": "7D",
           "guess": "CUBA"
         },
         {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "JOOT"
+        },
+        {
           "word": "8A",
           "guess": "BANKSY"
+        },
+        {
+          "word": "1D",
+          "guess": "BEACH"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5,
+      "outcomes": [
+        {
+          "word": "1D",
+          "result": "wrong"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3A",
+          "result": "no_answer"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "wrong"
+        },
+        {
+          "word": "6A",
+          "result": "solved"
+        },
+        {
+          "word": "7D",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     }
   ]
 }

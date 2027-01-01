@@ -1,0 +1,25 @@
+{
+  "key": {
+    "answer": "RAIL",
+    "article_url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "variant": "number_detail"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the exact answer word itself (not a related person, country, or place). Anchor the clue on a specific figure, timing, or turning point from the article that uniquely points to the answer itself (not a related person or location). Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations. Avoid clue openings that players previously declined: 'concept a', 'german dubbing', 'he produced', 'nationality of', 'native american', 'south american', 'subtitle of', 'type of'."
+      },
+      {
+        "role": "user",
+        "content": "Answer: RAIL\nHeadline: Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services\nArticle: Rail passengers have been asked not to travel in northern England on Sunday with \"severe disruption\" expected.\n\nNational Rail and London North Eastern Railway (LNER) have issued advisories warning of \"extremely busy\" services in the region and routes into Scotland.\n\nThe problems have been caused by a mixture of staffing shortages, engineering works and industrial action.\n\nThe date 27 December is already a traditionally busy day on the roads and railways with festive travellers on the move between their Christmas and New Year's Eve plans.\n\nSome services were already encountering delays by Sunday lunchtime, with LNER's website listing 26 services with either minor delays or alterations and 15 Northern services between Manchester Piccadilly and Crewe axed.\n\nNational Rail said the East Coast Mainline between Doncaster, York, Darlington, Newcastle and Edinburgh, and services in the north west of England, would be particularly disrupted.\n\nThe agency added: \"Where problems are expected, trains will be significantly disrupted and trains that do run are expected to be extremely busy, and we strongly advise you to avoid travelling if you can.\"\n\nLNER, which runs inter-city services between London and Edinburgh, said: \"Our services are expected to be exceptionally busy today, and it has been advised to avoid travel if possible.\"\n\nAn LNER spokesperson told BBC News it was still running a full timetable, adding: \"Reduced services with other train operators mean we are expecting significantly more customers on board than originally anticipated.\"\n\nTickets for LNER dated 27 December can be \n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "The metal used for the tracks on the East Coast Mainline warned about on 27 December."
+}

@@ -19,7 +19,7 @@
       "row": 1,
       "col": 2,
       "answer": "HISTORY",
-      "clue": "His sub\u2011two\u2011hour marathon made him the second athlete ever to enter the record books for that feat.",
+      "clue": "His near\u2011two\u2011hour marathon ensured his name would be listed among past landmark achievements.",
       "topic": "sports",
       "source": {
         "title": "The athlete who made history 11 seconds too late",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 4,
       "answer": "SAWE",
-      "clue": "Kenyan who clinched the London Marathon title 11 seconds ahead of the sub\u2011two\u2011hour finisher.",
+      "clue": "Kenyan who finished 11 seconds ahead of the sub\u2011two\u2011hour marathoner.",
       "topic": "sports",
       "source": {
         "title": "The athlete who made history 11 seconds too late",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 9,
       "answer": "INDIAN",
-      "clue": "Citizen of the nation where Adalat AI was co\u2011founded.",
+      "clue": "Pertaining to the nation whose courts hold over 50 million pending cases.",
       "topic": "other",
       "source": {
         "title": "Indian courts have more than 50 million pending cases - can AI help?",
@@ -61,7 +61,7 @@
       "row": 3,
       "col": 2,
       "answer": "SECONDS",
-      "clue": "Unit of time that quantified the 11\u2011difference between the champion and runner\u2011up at the London Marathon.",
+      "clue": "The time increment that measured the 11\u2011unit gap between the London Marathon winner and the runner\u2011up.",
       "topic": "sports",
       "source": {
         "title": "The athlete who made history 11 seconds too late",
@@ -75,7 +75,7 @@
       "row": 4,
       "col": 1,
       "answer": "METEOR",
-      "clue": "Bright streak that vaporises in Earth's atmosphere during the Quadrantid shower.",
+      "clue": "Sand\u2011sized particles vaporise in Earth's atmosphere, producing brief streaks of light.",
       "topic": "other",
       "source": {
         "title": "'Fireball' meteor shower to end the year and start 2027",
@@ -89,7 +89,7 @@
       "row": 4,
       "col": 6,
       "answer": "RAIL",
-      "clue": "Passengers were told to stay off this mode of transport in northern England on Sunday because of severe disruption.",
+      "clue": "Network where passengers were urged not to travel on Sunday due to severe disruption.",
       "topic": "current_affairs",
       "source": {
         "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
@@ -103,7 +103,7 @@
       "row": 6,
       "col": 4,
       "answer": "NVIDIA",
-      "clue": "Chipmaker whose CEO\u2019s affair with a former Megaspeed executive ignited a global scandal.",
+      "clue": "Chipmaker whose GPUs were at the center of a Singapore corruption case involving illegal server transfers.",
       "topic": "current_affairs",
       "source": {
         "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 2,
       "answer": "STORM",
-      "clue": "Powerful weather system forecast to hit the Northeast with up to 60 mph winds and up to 3 inches of rain.",
+      "clue": "Winds of up to 60 mph may topple power lines as the nor'easter sweeps the Atlantic coast.",
       "topic": "other",
       "source": {
         "title": "US northeast braces for another powerful winter storm",
@@ -129,19 +129,9 @@
   "plays": [
     {
       "persona": "sports_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
-        {
-          "word": "1A",
-          "guess": "KEJELCHA"
-        },
-        {
-          "word": "8A",
-          "guess": "STORM"
-        },
-        {
-          "word": "4D",
-          "guess": "SECONDS"
-        },
         {
           "word": "5A",
           "guess": "METEOR"
@@ -151,31 +141,91 @@
           "guess": "SAWE"
         },
         {
+          "word": "4D",
+          "guess": "SECONDS"
+        },
+        {
           "word": "6D",
           "guess": "RAIL"
         },
         {
           "word": "7A",
           "guess": "NVIDIA"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 6
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
         {
           "word": "8A",
           "guess": "STORM"
         },
         {
+          "word": "1A",
+          "guess": "HISTORY"
+        },
+        {
+          "word": "3D",
+          "guess": "INDIAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "solved"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
           "word": "4D",
-          "guess": "SECONDS"
+          "result": "solved"
         },
         {
           "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6D",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
+    },
+    {
+      "persona": "entertainment_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "word": "5A",
           "guess": "METEOR"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "SECONDS"
         },
         {
           "word": "6D",
@@ -184,21 +234,77 @@
         {
           "word": "7A",
           "guess": "NVIDIA"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "INDIAN"
+        },
+        {
+          "word": "8A",
+          "guess": "STORM"
+        },
+        {
+          "word": "1A",
+          "guess": "RUNNERU"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "wrong"
+        },
+        {
+          "word": "2D",
+          "result": "no_answer"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6D",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     },
     {
       "persona": "current_affairs_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
-        {
-          "word": "4D",
-          "guess": "SECONDS"
-        },
         {
           "word": "5A",
           "guess": "METEOR"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "SECONDS"
         },
         {
           "word": "6D",
@@ -207,10 +313,60 @@
         {
           "word": "7A",
           "guess": "NVIDIA"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "INDIAN"
+        },
+        {
+          "word": "8A",
+          "guess": "STORM"
+        },
+        {
+          "word": "1A",
+          "guess": "DIAMOND"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 6,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "wrong"
+        },
+        {
+          "word": "2D",
+          "result": "no_answer"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6D",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     }
   ]
 }

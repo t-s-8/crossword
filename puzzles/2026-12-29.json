@@ -19,7 +19,7 @@
       "row": 1,
       "col": 1,
       "answer": "HARRY",
-      "clue": "Dominic McLaughlin portrays the titular wizard in the new HBO series.",
+      "clue": "Dominic McLaughlin portrays the boy who lived in the new series.",
       "topic": "entertainment",
       "source": {
         "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 1,
       "answer": "HOUSING",
-      "clue": "National plan to be laid before Tynwald in spring 2027 will address this.",
+      "clue": "He secured a new home after staying at a charity shelter.",
       "topic": "current_affairs",
       "source": {
         "title": "Man who sofa surfed for two years calls for housing action",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 6,
       "answer": "ESTATE",
-      "clue": "Location of the 1,100\u2011acre property under investigation for bird\u2011flu feed violations.",
+      "clue": "Location where a 1,100\u2011acre property is under investigation for spreading bird\u2011feed on open ground.",
       "topic": "entertainment",
       "source": {
         "title": "Guy Ritchie estate investigated over bird flu rule",
@@ -61,7 +61,7 @@
       "row": 4,
       "col": 3,
       "answer": "CANADA",
-      "clue": "Country whose film industry supplied stand\u2011in locations for American Psycho and Mean Girls.",
+      "clue": "The nation whose film industry supplied generic backdrops for American Psycho and Mean Girls.",
       "topic": "entertainment",
       "source": {
         "title": "Canada is turning its cultural hits into a soft power play",
@@ -75,7 +75,7 @@
       "row": 5,
       "col": 5,
       "answer": "RAPID",
-      "clue": "Format of the world championship Pranav Venkatesh won in December 2026.",
+      "clue": "The speed category in which Pranav Venkatesh claimed his 2026 world title.",
       "topic": "sports",
       "source": {
         "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
@@ -89,7 +89,7 @@
       "row": 5,
       "col": 9,
       "answer": "DEBT",
-      "clue": "Citizens Advice reported a surge in people asking for help with unpaid obligations.",
+      "clue": "Citizens Advice urged those burdened by unpaid bills to seek help.",
       "topic": "current_affairs",
       "source": {
         "title": "Cost of living increases debt concerns",
@@ -103,7 +103,7 @@
       "row": 7,
       "col": 1,
       "answer": "GLASSES",
-      "clue": "Meta's upcoming VR device is described as a lightweight pair of eyewear.",
+      "clue": "Meta unveiled a lightweight VR device resembling eyewear at its Connect demo.",
       "topic": "other",
       "source": {
         "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 1,
       "answer": "PRANAV",
-      "clue": "20\u2011year\u2011old who became India's second FIDE World Rapid champion in 2026.",
+      "clue": "He clinched the 2026 FIDE World Rapid title after beating Praggnanandhaa in the final round.",
       "topic": "sports",
       "source": {
         "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
@@ -129,30 +129,92 @@
   "plays": [
     {
       "persona": "sports_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "DEBT"
+          "word": "6A",
+          "guess": "HEADSET"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "no_answer"
+        },
+        {
+          "word": "1D",
+          "result": "no_answer"
+        },
+        {
+          "word": "2D",
+          "result": "no_answer"
+        },
+        {
+          "word": "3D",
+          "result": "no_answer"
         },
         {
           "word": "4A",
-          "guess": "RAPID"
+          "result": "no_answer"
+        },
+        {
+          "word": "5D",
+          "result": "no_answer"
+        },
+        {
+          "word": "6A",
+          "result": "wrong"
+        },
+        {
+          "word": "7A",
+          "result": "no_answer"
+        }
+      ]
+    },
+    {
+      "persona": "entertainment_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "HEADSET"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "SETTIN"
+        },
+        {
+          "word": "3D",
+          "guess": "CANADA"
         },
         {
           "word": "7A",
           "guess": "PRANAV"
         },
         {
-          "word": "3D",
-          "guess": "CANADA"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 4
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
+          "word": "4A",
+          "guess": "BLITZ"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
         {
           "word": "1A",
           "guess": "HARRY"
@@ -160,65 +222,111 @@
         {
           "word": "5D",
           "guess": "DEBT"
-        },
-        {
-          "word": "4A",
-          "guess": "RAPID"
-        },
-        {
-          "word": "2D",
-          "guess": "ASHCOMBE"
-        },
-        {
-          "word": "7A",
-          "guess": "PRANAV"
-        },
-        {
-          "word": "3D",
-          "guess": "CANADA"
-        },
-        {
-          "word": "6A",
-          "guess": "GLASSES"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
-    },
-    {
-      "persona": "current_affairs_fan",
-      "attempts": [
+      "words_solved": 4,
+      "outcomes": [
         {
-          "word": "5D",
-          "guess": "DEBT"
-        },
-        {
-          "word": "4A",
-          "guess": "RAPID"
-        },
-        {
-          "word": "2D",
-          "guess": "ASHCOMB"
-        },
-        {
-          "word": "7A",
-          "guess": "PRANAV"
-        },
-        {
-          "word": "3D",
-          "guess": "CANADA"
-        },
-        {
-          "word": "6A",
-          "guess": "GLASSES"
+          "word": "1A",
+          "result": "solved"
         },
         {
           "word": "1D",
-          "guess": "HOUSING"
+          "result": "no_answer"
+        },
+        {
+          "word": "2D",
+          "result": "wrong"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4A",
+          "result": "wrong"
+        },
+        {
+          "word": "5D",
+          "result": "solved"
+        },
+        {
+          "word": "6A",
+          "result": "wrong"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
+        }
+      ]
+    },
+    {
+      "persona": "current_affairs_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "HEADSET"
+        },
+        {
+          "word": "1D",
+          "guess": "GELLING"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "BLITZ"
+        },
+        {
+          "word": "2D",
+          "guess": "WILTSE"
         }
       ],
-      "gave_up": false,
-      "words_solved": 6
+      "gave_up": true,
+      "words_solved": 0,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "no_answer"
+        },
+        {
+          "word": "1D",
+          "result": "wrong"
+        },
+        {
+          "word": "2D",
+          "result": "wrong"
+        },
+        {
+          "word": "3D",
+          "result": "no_answer"
+        },
+        {
+          "word": "4A",
+          "result": "wrong"
+        },
+        {
+          "word": "5D",
+          "result": "no_answer"
+        },
+        {
+          "word": "6A",
+          "result": "wrong"
+        },
+        {
+          "word": "7A",
+          "result": "no_answer"
+        }
+      ]
     }
   ]
 }

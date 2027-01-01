@@ -19,7 +19,7 @@
       "row": 1,
       "col": 1,
       "answer": "MUSIC",
-      "clue": "What Jee Choong pursued full-time after leaving his call centre job.",
+      "clue": "He produced the soundtrack for the Minecraft \u00d7 Shrek launch trailer in just two weeks.",
       "topic": "entertainment",
       "source": {
         "title": "From call centre to composing music for Minecraft",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 5,
       "answer": "CENTRE",
-      "clue": "He quit his position at a call ___ before becoming a composer.",
+      "clue": "He answered phones at a customer\u2011service hub before composing music for Minecraft.",
       "topic": "entertainment",
       "source": {
         "title": "From call centre to composing music for Minecraft",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 7,
       "answer": "SALES",
-      "clue": "Boxing Day discounts that saw footfall down 11% year on year.",
+      "clue": "Boxing Day promotions saw footfall drop 11% year on year, according to MRI data.",
       "topic": "current_affairs",
       "source": {
         "title": "Boxing Day sales footfall down 11% year on year",
@@ -61,7 +61,7 @@
       "row": 2,
       "col": 9,
       "answer": "BOXING",
-      "clue": "The holiday after Christmas whose sales footfall fell 11% year on year in the UK.",
+      "clue": "The sales day after Christmas saw footfall down 11% year on year.",
       "topic": "current_affairs",
       "source": {
         "title": "Boxing Day sales footfall down 11% year on year",
@@ -75,7 +75,7 @@
       "row": 4,
       "col": 3,
       "answer": "NETFLIX",
-      "clue": "Streaming giant that introduced AI contracts prompting a boycott by German dubbing actors at the start of 2024.",
+      "clue": "The streaming giant that introduced AI contracts prompting hundreds of German dubbing actors to halt work at the start of the year.",
       "topic": "other",
       "source": {
         "title": "German voice actors who fear being dubbed out of existence by AI",
@@ -89,7 +89,7 @@
       "row": 5,
       "col": 2,
       "answer": "MONEY",
-      "clue": "What you can make from unwanted festive gifts, according to the article.",
+      "clue": "What you can make by flipping unwanted Christmas presents on resale sites, as advised in the article.",
       "topic": "current_affairs",
       "source": {
         "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
@@ -117,7 +117,7 @@
       "row": 8,
       "col": 1,
       "answer": "GERMAN",
-      "clue": "Country whose dubbing artists halted work for Netflix over AI voice contracts.",
+      "clue": "Nationality of the dubbing artists who halted work for Netflix over AI contracts.",
       "topic": "other",
       "source": {
         "title": "German voice actors who fear being dubbed out of existence by AI",
@@ -129,30 +129,20 @@
   "plays": [
     {
       "persona": "sports_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "MUSIC"
-        },
-        {
           "word": "2D",
-          "guess": "CENTRE"
-        },
-        {
-          "word": "7A",
-          "guess": "VOICE"
-        },
-        {
-          "word": "6D",
-          "guess": "MONEY"
-        },
-        {
-          "word": "8A",
-          "guess": "GERMANY"
+          "guess": ""
         },
         {
           "word": "5A",
           "guess": "NETFLIX"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         },
         {
           "word": "3D",
@@ -161,37 +151,85 @@
         {
           "word": "4D",
           "guess": "BOXING"
+        },
+        {
+          "word": "6D",
+          "guess": "MONEY"
+        },
+        {
+          "word": "7A",
+          "guess": "VOICE"
+        },
+        {
+          "word": "8A",
+          "guess": "GERMAN"
+        },
+        {
+          "word": "1A",
+          "guess": "ROSEN"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "wrong"
+        },
+        {
+          "word": "2D",
+          "result": "no_answer"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6D",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     },
     {
       "persona": "entertainment_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
       "attempts": [
-        {
-          "word": "1A",
-          "guess": "MUSIC"
-        },
         {
           "word": "2D",
           "guess": "CENTRE"
         },
         {
-          "word": "7A",
-          "guess": "VOICE"
-        },
-        {
-          "word": "6D",
-          "guess": "MONEY"
-        },
-        {
-          "word": "8A",
-          "guess": "GERMANY"
-        },
-        {
           "word": "5A",
           "guess": "NETFLIX"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
         },
         {
           "word": "3D",
@@ -200,25 +238,10 @@
         {
           "word": "4D",
           "guess": "BOXING"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 7
-    },
-    {
-      "persona": "current_affairs_fan",
-      "attempts": [
+        },
         {
           "word": "1A",
-          "guess": "MUSIC"
-        },
-        {
-          "word": "2D",
-          "guess": "CENTRE"
-        },
-        {
-          "word": "7A",
-          "guess": "VOICE"
+          "guess": ""
         },
         {
           "word": "6D",
@@ -227,6 +250,57 @@
         {
           "word": "8A",
           "guess": "GERMAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "no_answer"
+        },
+        {
+          "word": "2D",
+          "result": "solved"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6D",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "no_answer"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
+    },
+    {
+      "persona": "current_affairs_fan",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ROSENE"
+        },
+        {
+          "word": "5A",
+          "guess": "NETFLIX"
         },
         {
           "word": "3D",
@@ -235,10 +309,64 @@
         {
           "word": "4D",
           "guess": "BOXING"
+        },
+        {
+          "word": "6D",
+          "guess": "MONEY"
+        },
+        {
+          "word": "7A",
+          "guess": "VOICE"
+        },
+        {
+          "word": "8A",
+          "guess": "GERMAN"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6,
+      "outcomes": [
+        {
+          "word": "1A",
+          "result": "no_answer"
+        },
+        {
+          "word": "2D",
+          "result": "wrong"
+        },
+        {
+          "word": "3D",
+          "result": "solved"
+        },
+        {
+          "word": "4D",
+          "result": "solved"
+        },
+        {
+          "word": "5A",
+          "result": "solved"
+        },
+        {
+          "word": "6D",
+          "result": "solved"
+        },
+        {
+          "word": "7A",
+          "result": "solved"
+        },
+        {
+          "word": "8A",
+          "result": "solved"
+        }
+      ]
     }
   ]
 }

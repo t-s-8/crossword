@@ -1,0 +1,25 @@
+{
+  "key": {
+    "answer": "HOUSING",
+    "article_url": "https://www.bbc.co.uk/news/articles/c34gnz0z52jko?at_medium=RSS&at_campaign=rss",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "variant": "fact_action"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the exact answer word itself (not a related person, country, or place). Focus on the concrete action or event involving the answer in the story. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations. Avoid clue openings that players previously declined: 'a bright', 'concept a', 'german dubbing', 'he produced', 'late sunday', 'nationality of', 'native american', 'south american'."
+      },
+      {
+        "role": "user",
+        "content": "Answer: HOUSING\nHeadline: Man who sofa surfed for two years calls for housing action\nArticle: With a national housing plan set to be laid before Tynwald in the spring of 2027, one Ramsey resident believes more can be done to help those on the housing waiting list.\n\nBarry Gelling spent two years sofa surfing, and said the current economy can be difficult for people to take themselves out of homelessness.\n\n\"When I still ran my business, the cheapest rental was £800 apart from electricity and gas, so at the end of the day I could just about afford it at the time,\" he said.\n\nThe Housing and Communities minister said the plan would look at housing supply, regenerating brownfield sites, the first time buyer scheme and social housing.\n\nHe added: \"I did not realise I was classed as homeless but when I did it became really tough for me because growing up we were told that you do not go on the social if you don't need to.\"\n\nFor Gelling, his troubles started in January when he picked up a spinal issue which resulted in him selling his removal business.\n\nSoon after he sought help from the charity Housing Matters which placed him at Elizabeth Grace House for four months before securing him a home in Ramsey.\n\n\"I moved in on my own on 30 November and I think I was able to secure my apartment quicker because of my disability, but I still have many friends who are still on the waiting list, waiting to get their own homes.\"\n\nSince moving in, Gelling said his overall health and mental health had improved.\n\n\"Housing Matters does so much for people who need help with the limited finances and limited staff, they have helped me rebuild my life,\" he said.\n\nGelling said he keeps in contact \n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "He secured a new home after staying at a charity shelter."
+}

@@ -1,0 +1,143 @@
+{
+  "news_date": "2026-12-28",
+  "clue_variant": "fact_action",
+  "clue_variant_weights": {
+    "fact_action": 1.0,
+    "role_context": 0.852,
+    "number_detail": 0.852
+  },
+  "personas": {
+    "sports_fan": {
+      "words_solved": 8,
+      "gave_up": false
+    },
+    "entertainment_fan": {
+      "words_solved": 6,
+      "gave_up": false
+    },
+    "current_affairs_fan": {
+      "words_solved": 6,
+      "gave_up": false
+    }
+  },
+  "words": [
+    {
+      "id": "1A",
+      "answer": "HISTORY",
+      "topic": "sports",
+      "clue": "His near‑two‑hour marathon ensured his name would be listed among past landmark achievements.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "wrong",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "entertainment_fan": [
+          "RUNNERU"
+        ],
+        "current_affairs_fan": [
+          "DIAMOND"
+        ]
+      }
+    },
+    {
+      "id": "2D",
+      "answer": "SAWE",
+      "topic": "sports",
+      "clue": "Kenyan who finished 11 seconds ahead of the sub‑two‑hour marathoner.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "no_answer",
+        "current_affairs_fan": "no_answer"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "3D",
+      "answer": "INDIAN",
+      "topic": "other",
+      "clue": "Pertaining to the nation whose courts hold over 50 million pending cases.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "4D",
+      "answer": "SECONDS",
+      "topic": "sports",
+      "clue": "The time increment that measured the 11‑unit gap between the London Marathon winner and the runner‑up.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "5A",
+      "answer": "METEOR",
+      "topic": "other",
+      "clue": "Sand‑sized particles vaporise in Earth's atmosphere, producing brief streaks of light.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "6D",
+      "answer": "RAIL",
+      "topic": "current_affairs",
+      "clue": "Network where passengers were urged not to travel on Sunday due to severe disruption.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "7A",
+      "answer": "NVIDIA",
+      "topic": "current_affairs",
+      "clue": "Chipmaker whose GPUs were at the center of a Singapore corruption case involving illegal server transfers.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "8A",
+      "answer": "STORM",
+      "topic": "other",
+      "clue": "Winds of up to 60 mph may topple power lines as the nor'easter sweeps the Atlantic coast.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "solved",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "solved"
+      },
+      "wrong_guesses": {}
+    }
+  ],
+  "defective_answers": [],
+  "banned_shapes": [],
+  "changes_applied": [
+    "Excluded 16 previously used answer(s)",
+    "Excluded defective answer(s): NATIVE, STORE",
+    "Weighted clue variants {'fact_action': 1.0, 'role_context': 0.852, 'number_detail': 0.852}; selected 'fact_action'"
+  ]
+}

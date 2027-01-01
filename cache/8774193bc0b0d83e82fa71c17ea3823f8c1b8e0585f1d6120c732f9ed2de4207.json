@@ -1,0 +1,25 @@
+{
+  "key": {
+    "answer": "ROOT",
+    "article_url": "https://www.bbc.co.uk/sport/cricket/articles/c9gkkmln345po?at_medium=RSS&at_campaign=rss",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "variant": "role_context"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the exact answer word itself (not a related person, country, or place). Explicitly name the answer's exact category or role (e.g. language, person, city, company, object, concept) and tie it to the story's main fact. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations. Avoid clue openings that players previously declined: 'a bright', 'citizens advice', 'concept a', 'dominic mclaughlin', 'german dubbing', 'he clinched', 'he produced', 'late sunday'."
+      },
+      {
+        "role": "user",
+        "content": "Answer: ROOT\nHeadline: England to discuss moving Root and Brook up order\nArticle: England will have a discussion about moving Joe Root and Harry Brook higher in the batting order, according to coach Stephen Fleming.\n\nA dismal top-order collapse to 15-3 and 64-5 led to England being bowled out for 217 in the second innings of the second Test against South Africa, condemning the tourists to a 191-run defeat.\n\nJamie Smith was England's third different number three in as many matches at Centurion Park, but was dismissed for nine and a golden duck in his first Test batting at first drop.\n\nRoot and Brook, England's two best players, bat at four and five respectively. Root has previously indicated his aversion to batting at number three, particularly in his first spell as Test captain between 2017 and 2022.\n\n\"We haven't discussed it at too much length at this point, but it will enter discussion,\" said Fleming on the possibility of Root and Brook being moved for the deciding Test against South Africa in Cape Town.\n\n\"There will be quite a bit of discussion once we have a look at the wicket. We have a feeling of what it might be like, so there will be some change. We will pore over everything to get that right.\"\n\nRoot, England's all-time leading run-scorer, averages 43.57 in 60 innings batting at number three, compared to an average of 51.7 from 196 innings at four.\n\nTo bat at three would be a significant shift now Root, whose 36th birthday is on Wednesday, has returned to the captaincy. It means less time between leading the team on the field and preparing to bat.\n\nSince he first gave up the captaincy in 2022, Root has batted at three only once, when England had \n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "England's all‑time leading run‑scorer, a cricketer whose average at number four is 51.7, being discussed for a higher batting position."
+}

@@ -1,0 +1,25 @@
+{
+  "key": {
+    "answer": "CANADA",
+    "article_url": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "variant": "fact_action"
+  },
+  "request": {
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You write factual crossword clues grounded strictly in a news article. Return exactly ONE concise sentence describing a concrete fact from the story that identifies the exact answer word itself (not a related person, country, or place). Focus on the concrete action or event involving the answer in the story. Never write a dictionary definition. Never include the answer word itself (or any form containing it as a substring). Return only the clue sentence, with no quotes, labels, or explanations. Avoid clue openings that players previously declined: 'a bright', 'concept a', 'german dubbing', 'he produced', 'late sunday', 'nationality of', 'native american', 'south american'."
+      },
+      {
+        "role": "user",
+        "content": "Answer: CANADA\nHeadline: Canada is turning its cultural hits into a soft power play\nArticle: Sophy Romvari's debut feature film Blue Heron won critics' awards in New York and Chicago and made Barack Obama's list of favourite movies, external of the year.\n\nThe low-budget independent drama is also deeply Canadian: set on Vancouver Island, it's inspired by Romvari's upbringing as a child of Hungarian immigrants.\n\n\"It's very much based on human experience that I think is accessible to anyone who's experienced any level of grief, and we all do,\" the Toronto-based director told the BBC.\n\nCanada's film and television industry has made a lot of money providing generic backdrops for stories set in American cities (think American Psycho's New York or Mean Girls's Chicago, both filmed in Toronto, or Brokeback Mountain's Wyoming, filmed in Alberta).\n\nThis year, however, stories set and told in Canada by Canadians took the world by storm, from Blue Heron to the unstoppable ice hockey romance Heated Rivalry, to Nirvanna the Band the Show the Movie, a sci-fi comedy film set in Toronto that became a surprise cult hit in countries as far away as South Korea.\n\nThe soft power of cultural influence has long been used by countries as a way to expand global influence and attract investment.\n\nSouth Korea's K-pop is one obvious example, backed by government policies to expand the influence of Hallyu, or the \"Korean Wave\", where pop stars have sometimes doubled as public diplomats. It has translated to a significant jump in culture exports for South Korea now valued at nearly $15bn (£11.7bn), according to public data.\n\nNow, the Carney government is doubling down on support for the arts and\n\nWrite one factual crossword clue grounded in this story."
+      }
+    ]
+  },
+  "response": "The nation whose film industry supplied generic backdrops for American Psycho and Mean Girls."
+}

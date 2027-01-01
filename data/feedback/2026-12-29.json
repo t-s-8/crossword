@@ -1,0 +1,164 @@
+{
+  "news_date": "2026-12-29",
+  "clue_variant": "fact_action",
+  "clue_variant_weights": {
+    "fact_action": 1.0,
+    "role_context": 0.723,
+    "number_detail": 0.723
+  },
+  "personas": {
+    "sports_fan": {
+      "words_solved": 0,
+      "gave_up": true
+    },
+    "entertainment_fan": {
+      "words_solved": 4,
+      "gave_up": false
+    },
+    "current_affairs_fan": {
+      "words_solved": 0,
+      "gave_up": true
+    }
+  },
+  "words": [
+    {
+      "id": "1A",
+      "answer": "HARRY",
+      "topic": "entertainment",
+      "clue": "Dominic McLaughlin portrays the boy who lived in the new series.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "no_answer"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "1D",
+      "answer": "HOUSING",
+      "topic": "current_affairs",
+      "clue": "He secured a new home after staying at a charity shelter.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "no_answer",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "current_affairs_fan": [
+          "GELLING"
+        ]
+      }
+    },
+    {
+      "id": "2D",
+      "answer": "ESTATE",
+      "topic": "entertainment",
+      "clue": "Location where a 1,100‑acre property is under investigation for spreading bird‑feed on open ground.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "wrong",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "entertainment_fan": [
+          "SETTIN"
+        ],
+        "current_affairs_fan": [
+          "WILTSE"
+        ]
+      }
+    },
+    {
+      "id": "3D",
+      "answer": "CANADA",
+      "topic": "entertainment",
+      "clue": "The nation whose film industry supplied generic backdrops for American Psycho and Mean Girls.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "no_answer"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "4A",
+      "answer": "RAPID",
+      "topic": "sports",
+      "clue": "The speed category in which Pranav Venkatesh claimed his 2026 world title.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "wrong",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "entertainment_fan": [
+          "BLITZ"
+        ],
+        "current_affairs_fan": [
+          "BLITZ"
+        ]
+      }
+    },
+    {
+      "id": "5D",
+      "answer": "DEBT",
+      "topic": "current_affairs",
+      "clue": "Citizens Advice urged those burdened by unpaid bills to seek help.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "no_answer"
+      },
+      "wrong_guesses": {}
+    },
+    {
+      "id": "6A",
+      "answer": "GLASSES",
+      "topic": "other",
+      "clue": "Meta unveiled a lightweight VR device resembling eyewear at its Connect demo.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "wrong",
+        "entertainment_fan": "wrong",
+        "current_affairs_fan": "wrong"
+      },
+      "wrong_guesses": {
+        "sports_fan": [
+          "HEADSET"
+        ],
+        "entertainment_fan": [
+          "HEADSET"
+        ],
+        "current_affairs_fan": [
+          "HEADSET"
+        ]
+      }
+    },
+    {
+      "id": "7A",
+      "answer": "PRANAV",
+      "topic": "sports",
+      "clue": "He clinched the 2026 FIDE World Rapid title after beating Praggnanandhaa in the final round.",
+      "clue_variant": "fact_action",
+      "outcomes": {
+        "sports_fan": "no_answer",
+        "entertainment_fan": "solved",
+        "current_affairs_fan": "no_answer"
+      },
+      "wrong_guesses": {}
+    }
+  ],
+  "defective_answers": [],
+  "banned_shapes": [],
+  "changes_applied": [
+    "Excluded 24 previously used answer(s)",
+    "Excluded defective answer(s): NATIVE, STORE",
+    "Weighted clue variants {'fact_action': 1.0, 'role_context': 0.723, 'number_detail': 0.723}; selected 'fact_action'"
+  ]
+}

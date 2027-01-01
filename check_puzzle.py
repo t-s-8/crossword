@@ -57,6 +57,27 @@ def check(p):
             else: streak += 1
         if x["gave_up"] != (streak >= LIMIT[who]): e.append(f"{who}: gave_up does not match attempts")
         if x["words_solved"] != len(solved): e.append(f"{who}: words_solved should be {len(solved)}")
+        if "outcomes" in x:
+            outcomes = x["outcomes"]
+            if not isinstance(outcomes, list) or len(outcomes) != WORDS:
+                e.append(f"{who}: outcomes must list all {WORDS} words")
+            else:
+                seen_o = {}
+                for o in outcomes:
+                    if not isinstance(o, dict) or o.get("word") not in words or o.get("result") not in {"solved", "wrong", "no_answer"}:
+                        e.append(f"{who}: invalid outcome entry {o}")
+                    elif o["word"] in seen_o:
+                        e.append(f"{who}: duplicate outcome for {o['word']}")
+                    else:
+                        seen_o[o["word"]] = o["result"]
+                if set(seen_o) != set(words):
+                    e.append(f"{who}: outcomes must cover every word")
+                elif sum(1 for v in seen_o.values() if v == "solved") != len(solved):
+                    e.append(f"{who}: outcomes solved count does not match words_solved")
+                else:
+                    for wid, res in seen_o.items():
+                        if (wid in solved) != (res == "solved"):
+                            e.append(f"{who}: outcome for {wid} disagrees with attempts")
     return e
 
 if __name__ == "__main__":
