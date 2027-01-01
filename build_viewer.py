@@ -30,9 +30,21 @@ h1{margin:0 0 4px;font-size:19px;font-weight:650;letter-spacing:-.01em}
 .tab{background:none;border:1px solid var(--line);border-bottom:none;color:var(--dim);padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;font:inherit;font-size:13px}
 .tab:hover{color:var(--ink)}
 .tab.on{background:var(--panel);color:var(--ink);border-color:var(--line)}
-main{display:grid;grid-template-columns:auto minmax(320px,1fr) 300px;gap:26px;padding:24px;align-items:start}
-@media(max-width:1000px){main{grid-template-columns:1fr}}
-.grid{display:grid;grid-template-columns:repeat(9,44px);grid-auto-rows:44px;gap:2px;background:var(--line);padding:2px;border-radius:6px}
+main{display:grid;grid-template-columns:auto minmax(380px,1fr) 290px;gap:26px;padding:24px;align-items:start}
+@media(max-width:1240px){
+ main{grid-template-columns:auto 1fr;grid-template-areas:"grid personas" "clues clues";gap:22px 26px}
+ main>div:nth-child(1){grid-area:grid}
+ main>div:nth-child(2){grid-area:clues}
+ main>div:nth-child(3){grid-area:personas}
+ .grid{grid-template-columns:repeat(9,42px);grid-auto-rows:42px}
+ .personas-row{display:flex;flex-direction:column;gap:10px}
+ .persona{margin-bottom:0}
+}
+@media(max-width:820px){
+ main{grid-template-columns:1fr;grid-template-areas:"grid" "personas" "clues"}
+ .cols{grid-template-columns:1fr}
+}
+.grid{display:grid;grid-template-columns:repeat(9,42px);grid-auto-rows:42px;gap:2px;background:var(--line);padding:2px;border-radius:6px;justify-self:start}
 .cell{position:relative;background:#f6f8fa;color:#0d1117;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:2px}
 .cell.block{background:#0d1117}
 .cell .num{position:absolute;top:1px;left:3px;font-size:9px;font-weight:600;color:#57606a;line-height:1}
@@ -85,7 +97,7 @@ footer{padding:8px 24px 28px;color:var(--dim);font-size:12px;border-top:1px soli
       <div><h2>Down</h2><ul id="down"></ul></div>
     </div>
   </div>
-  <div><h2>Personas</h2><div class="legend">Per word: <span class="pip solved">ok</span> solved, <span class="pip wrong">no</span> wrong, <span class="pip no_answer">-</span> declined</div><div id="personas"></div></div>
+  <div><h2>Personas</h2><div class="legend">Per word: <span class="pip solved">ok</span> solved, <span class="pip wrong">no</span> wrong, <span class="pip no_answer">-</span> declined</div><div id="personas" class="personas-row"></div></div>
 </main>
 <footer id="foot"></footer>
 <script>
